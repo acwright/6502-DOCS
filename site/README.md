@@ -75,7 +75,8 @@ The page gives it the same switch as the text.
 pictures come from ac6502.org's tour (`data/tours.json`); the text is the page's own.
 
 **A page that only some machines' contents list,** such as *The KIMulator*: `"only": ["kim"]` in `data/contents.json`. It has
-one address, and a link reaches it from anywhere.
+one address, and a link reaches it from anywhere. `"instead"` is the page the other machines list in its place, and the machine
+menu goes there.
 
 **A title of its own for one machine,** such as *The Keypad* for the KIM: `"titles": { "kim": "The Keypad" }` in
 `data/contents.json`.

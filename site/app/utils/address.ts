@@ -1,4 +1,4 @@
-export type Page = { title: string; titles?: Record<string, string>; path?: string; machines?: boolean; bios?: number; only?: string[] }
+export type Page = { title: string; titles?: Record<string, string>; path?: string; machines?: boolean; bios?: number; only?: string[]; instead?: string }
 
 /** Where a page is: one address, or one for each machine. The Welcome page, "/", is at /ace, /kim and so on. */
 export const addressFor = (page: { path?: string; machines?: boolean }, machine: string) =>

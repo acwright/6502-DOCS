@@ -1,18 +1,28 @@
 <script setup lang="ts">
+import contents from '../../data/contents.json'
 import machines from '../../data/machines.json'
 
 const { machine, setMachine } = useChoices()
 const route = useRoute()
 
-// On a page that changes with the machine, each item is that page for the machine. Anywhere else it is the machine's
-// Welcome page, and with a script it only changes the choice.
+// On a page that changes with the machine, each item is that page for the machine. On one that only some machines'
+// contents list, it is the page that the others list in its place ("instead" in data/contents.json). Anywhere else it is
+// the machine's Welcome page, and with a script it only changes the choice.
+const pages = contents.flatMap((s) => s.pages as Page[])
 const rest = computed(() => {
   const [, first, ...others] = route.path.split('/')
   return !first ? '' : isMachine(first) ? others.map((part) => `/${part}`).join('') : null
 })
+const here = computed(() => pages.find((p) => p.only && p.path === route.path.replace(/\/$/, '')))
+const target = (id: MachineId) => {
+  if (rest.value !== null) return `/${id}${rest.value}`
+  if (here.value) return listedFor(here.value, id) ? here.value.path! : here.value.instead!
+  return null
+}
 async function choose(id: MachineId) {
+  const to = target(id)
   setMachine(id)
-  if (rest.value !== null) await navigateTo(`/${id}${rest.value}`)
+  if (to) await navigateTo(to)
 }
 </script>
 
@@ -22,7 +32,7 @@ async function choose(id: MachineId) {
       <a
         v-for="id in machines.order as MachineId[]"
         :key="id"
-        :href="`/${id}${rest ?? ''}`"
+        :href="target(id) ?? `/${id}`"
         role="radio"
         :aria-checked="id === machine"
         :aria-label="`${machines.names[id].name}, ${machines.names[id].full}`"

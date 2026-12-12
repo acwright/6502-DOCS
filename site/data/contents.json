@@ -18,8 +18,8 @@
       { "title": "Storage", "path": "/using/storage", "machines": true },
       { "title": "Serial and a Terminal", "path": "/using/serial", "machines": true },
       { "title": "The Monitor", "path": "/using/monitor", "bios": 1 },
-      { "title": "The Emulator", "path": "/using/emulator", "only": ["ace", "cob", "dev", "vcs"] },
-      { "title": "The KIMulator", "path": "/using/kimulator", "only": ["kim"] },
+      { "title": "The Emulator", "path": "/using/emulator", "only": ["ace", "cob", "dev", "vcs"], "instead": "/using/kimulator" },
+      { "title": "The KIMulator", "path": "/using/kimulator", "only": ["kim"], "instead": "/using/emulator" },
       { "title": "Software", "path": "/software" }
     ]
   },
