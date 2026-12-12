@@ -1,0 +1,144 @@
+# Contributing
+
+For anyone changing the guide, its listings or the tools behind them. The [README](../README.md) says how to run the site, and
+[site/README.md](../site/README.md) how a page is written.
+
+## What you need
+
+- [Node.js](https://nodejs.org) 22.13 or newer. `npm --prefix site install` sets up the site. The tools in `scripts/` need
+  nothing installed.
+- To run the samples: the `6502` command from [AC6502-EMULATOR](https://github.com/AC6502/AC6502-EMULATOR), at the version in
+  `data/emulator.json`, with [cc65](https://cc65.github.io), [cffs](https://github.com/AC6502/AC6502-CFFS) and
+  [bastok](https://github.com/AC6502/AC6502-BASTOK). `npm run preflight` says what is missing.
+- To make pictures: ImageMagick 7 (`magick`).
+
+Run everything from the repository's own folder.
+
+## Before you push
+
+```sh
+npm run verify        # the wording, cards, diagrams and programs on pages, then every sample on both BIOS lines
+npm run build         # the site, into site/.output/public/
+npm run links         # every link and heading in what was just built, and in these notes
+```
+
+`npm run verify -- loops` runs the samples with that word in their name, and `-- --bios 1` runs one BIOS line.
+`npm run links -- --offline` leaves the network out.
+
+A push to `main` publishes the site: `.github/workflows/deploy.yml` builds it and puts it on GitHub Pages.
+
+## Voice
+
+The guide is for a person at the machine, or thinking of building one. Use short, plain sentences, in US English, and name the
+machine: "the ACE" or "a KIM", never "your ACE". Keep everything about how this repository works off the pages. `npm run
+check:voice` stops at the common slips:
+
+| Not on a page | Instead |
+|---|---|
+| How a fact was checked | The fact. How it was settled goes in [ACCURACY.md](../ACCURACY.md) |
+| `data/`, `samples/`, `scripts/` and what is in them | The reader doesn't know this repository exists |
+| Line numbers in the BIOS's source | ACCURACY.md has those too |
+| *Iframe*, *embed*, *postMessage* | A machine on the page is a machine. The emulator's page has one section about framing it, and may say so there |
+| `PRINT "PASS"` in a listing | A program worth running |
+| Whether a board has been tested, or built yet | Nothing. Its repository's README says |
+| An old version of the BIOS or the emulator | The version in `data/` |
+
+## The facts
+
+The tables come from `data/`, which is read out of the BIOS's source. Nobody types an address, a keyword or an error message
+onto a page by hand.
+
+```sh
+npm run facts         # BIOS 2.x, from ../AC6502-BIOS, or from --bios <folder>
+npm run facts:check   # the same, changing nothing
+npm run facts:bios1   # BIOS 1.x, into data/bios-1/
+```
+
+| File in `data/` | What it has |
+|---|---|
+| `boot.json` | The version, the header and the way from reset to BASIC |
+| `kernal.json` | Every call in the Kernal's jump table |
+| `memory-map.json` | The RAM, the ROM, the IO, and the name of everything in them |
+| `hardware.json` | The eight IO slots and their registers, and the colors |
+| `basic-keywords.json`, `errors.json` | BASIC's keywords and messages |
+| `charset.json` | The 256 characters |
+| `systems.json` | What is on each machine. Written by hand, from the machines' repositories |
+| `basic-examples.json` | An example for every keyword. Written by hand, and run like any other sample |
+| `emulator.json`, `kimulator.json` | The emulators' versions, and what their frames accept. Written by hand |
+
+Each made file records the SHA-256 of the sources it was read from.
+
+## Listings
+
+Every listing in the guide is a file in `samples/`, and runs on the emulator before it is printed.
+
+1. Add `samples/<topic>/<name>.bas` or `.asm`, with a `<name>.expect` beside it that says what the machine must answer.
+2. `npm run verify -- <name>` runs it. Add `--verbose` to see what the machine printed.
+3. Put it on the page with `<<< samples/<topic>/<name>.bas`, on a line of its own.
+
+[samples/README.md](../samples/README.md) has every `.expect` directive. A check that isn't worth showing goes in
+`samples/_checks/`.
+
+**The keyword examples** are in `data/basic-examples.json`. Every Keyword prints each one's `example` and `output`, and
+`npm run verify -- reference/MID$` runs one.
+
+**A program to run on the page:** add the sample to `EMBEDS` in `scripts/build-embeds.mjs`, run `npm run embeds`, and write
+`::emulator{sample="basic/times-table"}`. The program is in the address of the frame, so it is always the one printed above it.
+A sample that reads a disk can't be one, because the frame's disk is blank. Never give a frame `persist`: every frame and the
+full emulator share one store, so it would change what the reader's own emulator starts with.
+
+## The printable cards
+
+`site/public/cards/` has the cards, which print on letter paper at 100%, with no margins and with background graphics on. They
+share `card.css`, and none has a style of its own.
+
+`npm run cards` makes the ones that come from `data/`: change `data/` or `scripts/build-cards.mjs`, never the card. The others
+are written by hand, and name their source in a comment at the top. `npm run cards:check` holds every card to the same rules.
+`cards/archive/` keeps the cards of BIOS 1.0 to 1.4 as they were.
+
+Whatever is on a card is on a page too.
+
+## Pictures
+
+| Picture | Where | Made by |
+|---|---|---|
+| Screens | `site/public/images/screens/` | `npm run screens`, which types what a reader would into the emulator. `npm run screens:verify` takes them again and compares |
+| Diagrams | `site/app/assets/diagrams/` | `npm run diagrams`. The ones for BIOS 1.x, in `bios-1/`, are drawn by hand |
+| The keyboards and the keypad | `site/public/images/renders/` | `npm run photos`, from AC6502-WWW's full-size renders |
+| The machines, their ports and the tours | `site/public/images/` | [AC6502-WWW](https://github.com/AC6502/AC6502-WWW). These are copies: change them there |
+| The Software page's | `site/public/images/software/` | The emulator's own `6502 dbg screen png`, with a game running, doubled in size |
+| Icons, and the picture a shared link shows | `site/public/icons/`, `site/public/images/link-card.png` | `npm run icons`, on a Mac |
+
+## After a new BIOS
+
+Unpack the release somewhere out of the way, and work from that:
+
+```sh
+mkdir -p /tmp/bios && git -C ../AC6502-BIOS archive v2.2.0 | tar -x -C /tmp/bios
+npm run facts -- --bios /tmp/bios
+git diff data/           # what changed. Read this first
+npm run cards
+npm run diagrams
+npm run verify
+npm run screens:verify   # if one differs, look at the picture before taking it again
+npm run build && npm run links
+```
+
+A new feature comes with a page that says what to type, and a sample that shows the machine answers. Some pages print the
+BIOS's header, and `npm run check:voice` finds the ones that still show the old version.
+
+## After a new emulator
+
+1. Put its version in `data/emulator.json`, and in `EMULATOR_REF` in `.github/workflows/verify.yml`.
+2. `npm run preflight` confirms that it is the one installed.
+3. Run `npm run facts`, then the three commands in [Before you push](#before-you-push), and `npm run screens:verify`.
+
+`data/kimulator.json` is the same for the KIMulator.
+
+## Addresses
+
+A page's address never changes without a page left at the old one. `site/data/old-addresses.json` lists the addresses of the
+guide this site replaced in December 2026, with the BIOS 1.6 guide that was at `/v1/`, and the build makes a page at each that
+sends the reader on. When a page moves, add its old address there.
+
+The source of the old guides is in this repository's history, and in its `v1` branch.

@@ -318,7 +318,7 @@
   }
 }
 
-/* The drawings in docs/.vitepress/diagrams: each is ink at some opacity. */
+/* The drawings in app/assets/diagrams: each is ink at some opacity. */
 .dg { display: block; width: 100%; height: auto; }
 .dg text { fill: currentColor; }
 .dg .dg-t { font-family: var(--font-display); font-size: 15px; letter-spacing: 0.05em; }

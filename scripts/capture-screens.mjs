@@ -39,9 +39,7 @@ import { BIOS1, MACHINE_FLAGS, assertBooted, assertMachine, emulatorCommand } fr
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SAMPLES = join(ROOT, 'samples')
 const BUILD = join(SAMPLES, 'build')
-const OUT = join(ROOT, 'docs/public/images/screens')
-// The pictures of BIOS 1.x, which only the new site shows.
-const OUT_1 = join(ROOT, 'site/public/images/screens')
+const OUT = join(ROOT, 'site/public/images/screens')
 
 // Pinned, as the sample harness pins it: same clock, same screen.
 const RTC = '2026-01-01T00:00:00'
@@ -67,12 +65,12 @@ const SHOTS = [
   {
     name: 'boot-header',
     subject: 'The logo, the header and the prompt: the first thing a machine shows.',
-    where: 'docs/getting-started/first-boot.md'
+    where: 'site/content/first-power-on.md'
   },
   {
     name: 'first-program',
     subject: 'A first session: a sum, a variable, and the four-line program that asks your name.',
-    where: 'docs/getting-started/first-ten-minutes.md',
+    where: 'site/content/first-ten-minutes.md',
     lines: ['PRINT 12 * 12', 'A = 5', 'PRINT A * A'],
     program: 'samples/basic/hello-name.bas',
     sends: ['ADA\\r']
@@ -80,13 +78,13 @@ const SHOTS = [
   {
     name: 'screen-text',
     subject: 'CLS, COLOR and LOCATE putting one line in the middle of the screen.',
-    where: 'docs/using/sound-and-video.md',
+    where: 'site/content/using/sound-and-video.md',
     program: 'samples/basic/screen-text.bas'
   },
   {
     name: 'colors',
     subject: 'The color loop as it leaves the screen: the last of its fifteen colors, on the black it set.',
-    where: 'docs/basic/sound-and-video.md',
+    where: 'site/content/basic/sound-and-video.md',
     program: 'samples/basic/color-loop.bas',
     // The loop paints one color at a time over the same two words, so no
     // frame of it ever holds the whole palette. What a shot can show is where
@@ -96,7 +94,7 @@ const SHOTS = [
   {
     name: 'treasure',
     subject: 'The treasure grid, at the dig that finds it.',
-    where: 'docs/basic/projects.md',
+    where: 'site/content/basic/projects.md',
     program: 'samples/basic/treasure.bas',
     // Row 1 column 1 is empty; row 3 column 1 is where it is on a machine
     // booted with the clock pinned.
@@ -105,13 +103,13 @@ const SHOTS = [
   {
     name: 'wozmon',
     subject: 'Wozmon reached from BASIC with SYS 65280, showing its own first eight bytes.',
-    where: 'docs/basic/machine.md',
+    where: 'site/content/basic/machine.md',
     lines: ['SYS 65280', 'FF00.FF07']
   },
   {
     name: 'sailing',
     subject: 'A Graphics-mode sea and sky of two tiles, with a doubled sprite boat on the horizon.',
-    where: 'docs/basic/graphics.md',
+    where: 'site/content/basic/graphics.md',
     program: 'samples/basic/sailing.bas',
     // Nearly five hundred VPOKEs from BASIC; the picture then holds still
     // until a key.
@@ -120,26 +118,26 @@ const SHOTS = [
   {
     name: 'rainbow',
     subject: 'Fourteen lines in fourteen pens, with color 13 turned orange by one palette write.',
-    where: 'docs/assembly/video.md',
+    where: 'site/content/assembly/video.md',
     program: 'samples/assembly/rainbow.asm',
     sends: ['X']
   },
   {
     name: 'tiles',
     subject: 'Four 4-bit tiles repeated across a Graphics-mode screen, a palette row per cell.',
-    where: 'docs/assembly/graphics.md',
+    where: 'site/content/assembly/graphics.md',
     program: 'samples/assembly/tiles.asm'
   },
   {
     name: 'sprites',
     subject: 'Full mode: a scrolling sea on layer 0, a line of text on layer 1, and four sprites.',
-    where: 'docs/assembly/layers.md',
+    where: 'site/content/assembly/layers.md',
     program: 'samples/assembly/sprites.asm'
   },
   {
     name: 'framed-sign',
     subject: 'A framed sign drawn character by character, in the box-drawing glyphs PRINT cannot reach.',
-    where: 'docs/assembly/video.md',
+    where: 'site/content/assembly/video.md',
     program: 'samples/assembly/screen.asm'
   },
   {
@@ -445,20 +443,19 @@ async function main() {
   }
 
   const scratch = check ? mkdtempSync(join(tmpdir(), 'screens-')) : null
-  for (const folder of [OUT, OUT_1]) mkdirSync(folder, { recursive: true })
+  mkdirSync(OUT, { recursive: true })
   let failed = 0
   let drifted = 0
 
   for (const [i, shot] of shots.entries()) {
-    const home = shot.bios === 1 ? OUT_1 : OUT
-    const dest = scratch ?? home
+    const dest = scratch ?? OUT
     try {
       const file = await takeShot(shot, PORT + i, dest)
       if (!existsSync(file)) throw new Error('the emulator wrote no file')
       if (!keep) scale(file)
 
       if (check) {
-        const committed = join(home, `${shot.name}.png`)
+        const committed = join(OUT, `${shot.name}.png`)
         if (!existsSync(committed)) {
           drifted++
           console.log(`DRIFT ${shot.name} — no committed screenshot`)

@@ -1,23 +1,19 @@
 #!/usr/bin/env node
 /**
- * import-photos.mjs — bring the photographs of real machines into the site.
+ * import-photos.mjs — cut the keyboards and the keypad out of the machines' renders.
  *
- * Every photograph of a machine lives in its KiCad repo's `Images/Photos/`, in a
- * folder for its revision, named for the build it shows. (Each repo's
- * `Images/6502-XXX.png` is a render, for the README, and isn't used here.)
- * They are 2–14 MB PNGs of 3000-pixel-wide photographs, which is right for a
- * repo that ships board files and wrong for a page a reader loads on a phone,
- * so they are resized and re-encoded here rather than copied.
+ * AC6502-WWW makes the renders, and keeps the full-size ones out of git (its
+ * tools/README.md). They are cut and re-encoded here for The Keyboard, The
+ * Keypad and The Keypad Matrix.
  *
- *   node scripts/import-photos.mjs           re-import every photo
- *   node scripts/import-photos.mjs --check    every declared output exists (no writes)
+ *   node scripts/import-photos.mjs           cut them all again
+ *   node scripts/import-photos.mjs --check    each one is here (no writes)
  *
- * The sources live in sibling repos rather than in this one, so the import runs
- * on a machine that has them checked out and the *outputs* are committed. CI
- * only ever runs `--check`, which needs nothing but this repo.
+ * The cutting runs on a machine that has the renders, and the results are
+ * committed. CI only runs `--check`, which needs nothing but this repo.
  *
  * Crops are declared, not eyeballed each time: `crop` is `WxH+X+Y` in the
- * source photograph's own pixels, so the same command produces the same picture
+ * source's own pixels, so the same command produces the same picture
  * however many times it is run.
  */
 
@@ -28,10 +24,9 @@ import { fileURLToPath } from 'node:url'
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const REPOS = resolve(REPO, '..')   // the folder holding the AC6502 repositories
-const OUT = 'docs/public/images/photos'
+const OUT = 'site/public/images/renders'
 // The renders' full-size originals: AC6502-WWW makes them, and keeps them out of git (its tools/README.md).
 const STILLS = join(REPOS, 'AC6502-WWW/work/stills')
-const RENDERS = 'site/public/images/renders'
 
 // Wide enough for a full-bleed figure on a retina display, small enough that a
 // chapter with three photographs is still a couple of hundred kilobytes.
@@ -49,100 +44,21 @@ const PHOTOS = [
     // The keyboards and the keypad, cut from the same top-down renders as ac6502.org's tours. Run this again
     // after a new render of one of these machines.
     to: 'ace-keyboard.webp',
-    out: RENDERS,
     from: join(STILLS, 'ACE/ACE-top.png'),
     crop: '1649x516+377+995',
     subject: 'The 67 keys of the ACE Board Rev 1.1, from above.'
   },
   {
     to: 'cob-keyboard.webp',
-    out: RENDERS,
     from: join(STILLS, 'COB/COB-top.png'),
     crop: '1426x448+342+1132',
     subject: 'The 67 keys of the Keyboard Helper Rev 1.1, from above, cut to match the ACE.'
   },
   {
     to: 'kim-keypad.webp',
-    out: RENDERS,
     from: join(STILLS, 'KIM/KIM-top.png'),
     crop: '466x716+1494+807',
     subject: "The KIM Board Rev 1.1's keypad from above: 0-F, and the eight command keys."
-  },
-  {
-    to: 'ace.jpg',
-    from: join(REPOS, 'AC6502-ACE/Images/Photos/Rev 1.0/ACE.png'),
-    subject: 'An ACE Board Rev 1.0, built, from above: the board, its 67 keys, and every connector along the back edge.'
-  },
-  {
-    // The tour chapter walks the board part by part, so it wants the board
-    // filling the frame rather than a machine sitting in it.
-    to: 'ace-board.jpg',
-    from: join(REPOS, 'AC6502-ACE/Images/Photos/Rev 1.0/ACE.png'),
-    crop: '3160x1430+95+85',
-    subject: 'The top half of the same photograph — the board itself, connectors along the back edge, CPU and ROM in the middle, CF adapter at the right.'
-  },
-  {
-    to: 'ace-keyboard.jpg',
-    from: join(REPOS, 'AC6502-ACE/Images/Photos/Rev 1.0/ACE.png'),
-    crop: '3030x950+150+1500',
-    subject: 'The bottom half — the 67 keys, soldered to the board, with the reset button above Esc.'
-  },
-  {
-    to: 'kim.jpg',
-    from: join(REPOS, 'AC6502-KIM/Images/Photos/Rev 1.0/KIM from above.jpg'),
-    subject: 'A KIM Rev 1.0 built from separate boards, from above: Main Board, Keypad Card, Keypad Helper and Keypad LCD Helper, with the LED latch on its breadboard.'
-  },
-  {
-    // The keypad on its own, for the page that maps every key to what it does.
-    // From the earlier KIM build (the GPIO Card in place of the Keypad Card):
-    // its Keypad Helper is the same Rev 1.0, and only the keypad is in the crop.
-    to: 'kim-keypad.jpg',
-    from: join(REPOS, 'AC6502-KIM/Images/Photos/Rev 1.0/KIM with GPIO Card.png'),
-    crop: '1620x1700+1900+900',
-    subject: 'The 24-key pad close up: 0–F, and the eight command keys down the sides.'
-  },
-  {
-    to: 'cob.jpg',
-    from: join(REPOS, 'AC6502-COB/Images/Photos/Rev 1.0/COB with Backplane Pro.png'),
-    subject: 'The COB Rev 1.0 as built, side on: its cards on a Backplane Pro and a Backplane, the GPIO Card on a Backplane Helper and the Keyboard Encoder Helper.'
-  },
-  {
-    to: 'dev.jpg',
-    from: join(REPOS, 'AC6502-DEV/Images/Photos/Rev 1.0/DEV with DEV Output Board.png'),
-    subject: 'The first DEV: a DEV Board Rev 1.0 with its four buttons, beside the DEV Output Board Rev 1.0 (retired) with its LCD.'
-  },
-  {
-    to: 'vcs.jpg',
-    from: join(REPOS, 'AC6502-VCS/Images/Photos/Rev 1.0/VCS with ROM Cart.png'),
-    subject: 'The VCS Rev 1.0 as three boards (Output, Main and Input), with a ROM Cart standing in the slot.'
-  },
-  {
-    // The only photograph showing a machine driving a monitor. Its banner is
-    // two major versions stale, which is why the caption dates it (ACCURACY.md
-    // A9). It came from ASSETS as docs/public/images/6502.png; the VCS repo
-    // keeps it now, with the other photographs of the VCS.
-    to: 'family-desk.jpg',
-    from: join(REPOS, 'AC6502-VCS/Images/Photos/Rev 1.0/VCS with Keyboard Helper.png'),
-    subject: 'A VCS Rev 1.0 with a Keyboard Helper, driving a monitor, on an older BIOS 1.x when BASIC still announced itself as v1.0.'
-  },
-  {
-    // Not a board render — an original photograph, so its source lives in
-    // assets/photos/ rather than a sibling repo's Images/.
-    to: 'everything-connected.jpg',
-    from: join(REPO, 'assets/photos/cables.png'),
-    subject: 'The cable kit laid out: VGA, audio, power, PS/2, serial null-modem adapter, a joystick, and a CompactFlash card.'
-  },
-  {
-    to: 'cartridge-burn.jpg',
-    from: join(REPO, 'assets/photos/cartridge-burn.png'),
-    subject: 'An AT28C256 in the ZIF socket of a TL866 programmer, lid open, with a bare ROM Cart board and a finished cartridge in an earlier Cart Shell beside it.'
-  },
-  {
-    // A CoolTerm window rather than a laptop-and-ACE photo — the placeholder
-    // wanted a camera; this is the substitute the site actually ships.
-    to: 'serial-terminal.jpg',
-    from: join(REPO, 'assets/photos/serial-terminal.png'),
-    subject: "A CoolTerm window connected over serial: the BIOS banner, BASIC's own banner, and PRINT 2*2 answered with 4."
   }
 ]
 
@@ -162,7 +78,7 @@ function magick(args) {
 }
 
 for (const photo of PHOTOS) {
-  const folder = photo.out ?? OUT
+  const folder = OUT
   const out = join(REPO, folder, photo.to)
 
   if (check) {
@@ -186,7 +102,7 @@ for (const photo of PHOTOS) {
   magick([
     photo.from,
     // a render is on a clear background, and is shown on this one
-    ...(photo.out ? ['-background', '#0a0a0a', '-flatten'] : []),
+    '-background', '#0a0a0a', '-flatten',
     ...(photo.crop ? ['-crop', photo.crop, '+repage'] : []),
     // `>` only shrinks: a source smaller than WIDTH is left at its own size
     // rather than upscaled into mush.

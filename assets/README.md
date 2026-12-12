@@ -1,11 +1,10 @@
 # assets/
 
 Design sources. **Nothing here is served by the site** — everything the site
-loads lives under [`docs/public/`](../docs/public/). These are the editable
+loads lives under [`site/public/`](../site/public/). These are the editable
 originals kept so the published artefacts can be regenerated or corrected.
 
-Most arrived from `AC6502-ASSETS`, and `npm run migrate:check` re-walks that repo
-and fails if it holds a path this one does not account for.
+Most arrived from `AC6502-ASSETS`, which is archived.
 
 ## Layout
 
@@ -13,7 +12,7 @@ and fails if it holds a path this one does not account for.
 |---|---|---|
 | `branding/` | Logo and favicon masters — `.afdesign`, `.aseprite`, and the PNG/ICO exports | **Current.** The exports are wired into the site; these are the files to edit if the mark changes. |
 | `labels/` | Cartridge label artwork and blank templates (`.afdesign`) | **Current.** Print artwork with no web equivalent; documented in the cartridge chapter. |
-| `kim-demo/` | The KiCad project for the eight-LED demo board the KIM type-in programs drive | **Current.** Schematic only — the `.kicad_pcb` is an empty stub, since the circuit has only ever been built on a breadboard. Its PDF export is served as `docs/public/schematics/kim-demo.pdf` and linked from the KIM chapter; edit the schematic and that export has to be re-made by hand. |
+| `kim-demo/` | The KiCad project for the eight-LED demo board the KIM type-in programs drive | **Current.** Schematic only — the `.kicad_pcb` is an empty stub, since the circuit has only ever been built on a breadboard. Its PDF export is served as `site/public/schematics/kim-demo.pdf` and linked from the KIM chapter; edit the schematic and that export has to be re-made by hand. |
 | `keyboard/` | Keyboard layout as KLE JSON, SVG, and PNG | **Current, with one caveat.** The JSON round-trips through [keyboard-layout-editor.com](https://www.keyboard-layout-editor.com) and is what the layout card is drawn from. The `.svg` is *not* used: KLE's SVG export draws the keycaps and omits every legend, so it is 40 KB of blank rectangles. Only the `.png` carried the labels. |
 | `affinity/` | `.afdesign` sources for the memory map, connectors, and character set sheets | **Superseded.** The HTML cards are canonical — see below. |
 | `numbers/` | `.numbers` spreadsheets behind the character map, keyboard matrix, and keypad mapping sheets | **Superseded.** The HTML cards are canonical — see below. |
@@ -34,12 +33,12 @@ hand-written with their source cited in an HTML comment at the top.
 
 | Legacy source | Became | Verified by | Generated? |
 |---|---|---|---|
-| `affinity/memory-map.afdesign` | `docs/public/cards/memory-map.html` | `data/memory-map.json` + `data/hardware.json` (GREP + INSPECT) | ✅ |
-| `affinity/character-set.afdesign` | `docs/public/cards/character-map.html` | `data/charset.json`, extracted from `Chars.asm` (GREP) | ✅ |
-| `numbers/character-map.numbers` | `docs/public/cards/character-map.html` | as above | ✅ |
-| `affinity/connectors.afdesign` | `docs/public/cards/connectors.html` | ACE Board Rev 1.1 schematic, pin by pin (SCHEM) | — |
-| `numbers/keyboard-matrix.numbers` | `docs/public/cards/keyboard-matrix.html` | AB Controller `matrixMap` + the KEYBOARD header (GREP + SCHEM) | — |
-| `numbers/keypad-mapping.numbers` | `docs/public/cards/keypad-mapping.html` | KC Monitor `KEY_*` equates and lookup tables (GREP) | — |
+| `affinity/memory-map.afdesign` | `site/public/cards/memory-map.html` | `data/memory-map.json` + `data/hardware.json` (GREP + INSPECT) | ✅ |
+| `affinity/character-set.afdesign` | `site/public/cards/character-map.html` | `data/charset.json`, extracted from `Chars.asm` (GREP) | ✅ |
+| `numbers/character-map.numbers` | `site/public/cards/character-map.html` | as above | ✅ |
+| `affinity/connectors.afdesign` | `site/public/cards/connectors.html` | ACE Board Rev 1.1 schematic, pin by pin (SCHEM) | — |
+| `numbers/keyboard-matrix.numbers` | `site/public/cards/keyboard-matrix.html` | AB Controller `matrixMap` + the KEYBOARD header (GREP + SCHEM) | — |
+| `numbers/keypad-mapping.numbers` | `site/public/cards/keypad-mapping.html` | KC Monitor `KEY_*` equates and lookup tables (GREP) | — |
 
 Two of the legacy sheets were *right* and their recreations say more rather than
 different: the keyboard matrix had the grid correct and now carries the ASCII
@@ -54,5 +53,5 @@ cite them as a source of truth again.
 ## Adding to this directory
 
 Design sources only. If a file is loaded by a page, a card, or a stylesheet, it
-belongs in `docs/public/` instead — and if it is a *fact* rather than an image,
+belongs in `site/public/` instead — and if it is a *fact* rather than an image,
 it belongs in `data/`, extracted by `npm run facts`.

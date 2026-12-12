@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for writing something. The list lives at
-        [Software](https://docs.ac6502.org/software/), and it links
+        [Software](https://docs.ac6502.org/software), and it links
         to your repository rather than carrying a copy of the program — so
         whatever you fix after this issue is what people get.
 
@@ -50,7 +50,7 @@ body:
     id: needs
     attributes:
       label: What does it need?
-      description: Which BIOS it was written for (2.0 with the AC6502-PICOVDP, or 1.6 with the TMS9918A), then the video card, joystick, clock card, memory card, the keypad — anything that isn't on a bare board. Say so if it needs nothing.
+      description: Which BIOS it was written for (2.x with the AC6502-PICOVDP, or 1.x with the TMS9918A), then the video card, joystick, clock card, memory card, the keypad — anything that isn't on a bare board. Say so if it needs nothing.
     validations:
       required: true
 

@@ -35,8 +35,8 @@ jobs:
           node-version: 22
 
       # The docs are a user's guide. This fails the build if the verification
-      # machinery that keeps them honest leaks back into the prose — see
-      # PLAN.md's "Voice & Style".
+      # machinery that keeps them honest leaks back into the prose: see
+      # docs/CONTRIBUTING.md, "Voice".
       - name: Check the docs' voice
         run: npm run check:voice
 
@@ -53,10 +53,9 @@ jobs:
       - name: Check the diagrams are current
         run: npm run diagrams:verify
 
-      # The photographs are imported from the KiCad repos on a machine that has
-      # them checked out, so CI only asks whether every one a page references is
-      # committed here.
-      - name: Check every photograph is present
+      # The keyboards and the keypad are cut from AC6502-WWW's renders, which are
+      # on one machine, so CI only asks whether each one is committed here.
+      - name: Check the cut renders are present
         run: npm run photos:check
 
       # Same arrangement as the photographs: drawing them needs ImageMagick and
@@ -64,19 +63,6 @@ jobs:
       # each one is present at the size the manifest and the head tags promise.
       - name: Check every icon is present
         run: npm run icons:check
-
-      # The migration is only evidence for retiring AC6502-ASSETS if it is still
-      # true. This re-walks that repo and fails if it holds a path this repo does
-      # not account for. Drop the step once AC6502-ASSETS is deleted (Phase 10
-      # archives it first, and an archived repo still checks out).
-      - name: Checkout AC6502-ASSETS
-        uses: actions/checkout@v7
-        with:
-          repository: AC6502/AC6502-ASSETS
-          path: .assets
-
-      - name: Check migration coverage
-        run: npm run migrate:check -- --source "$GITHUB_WORKSPACE/.assets"
 
   verify:
     runs-on: ubuntu-latest
@@ -89,8 +75,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: site/package-lock.json
 
       - name: Install dependencies
+        working-directory: site
         run: npm ci
 
       # --- The emulator CLI -------------------------------------------------
@@ -210,12 +198,11 @@ jobs:
       - name: Check the screenshots are current
         run: npm run screens:verify
 
-      - name: Build docs
-        run: npm run docs:build
+      - name: Build the site
+        run: npm run build
 
-      # VitePress checks dead links between Markdown pages and nothing else.
-      # This reads the build: component `src`s, the raw HTML cards, every
-      # anchor, and the network. A host that refuses the runner is reported as
+      # This reads the build: the pictures, the cards, every anchor, and the
+      # network. A host that refuses the runner is reported as
       # unchecked rather than failed — an HTTP 404 is a broken link, a reset
       # connection is not an answer.
       - name: Check every link

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 //
-// Voice check (README.md, "Voice & style").
+// Voice check (docs/CONTRIBUTING.md, "Voice").
 //
 // The docs are a user's guide. The verification method that keeps them honest
 // is real, necessary, and none of the reader's business — it belongs in
@@ -9,16 +9,14 @@
 //
 //   npm run check:voice
 //
-// Every rule here comes from a specific thing that went wrong in the first pass
-// of Phase 3; see PLAN.md's "Course Correction" section.
+// Every rule here comes from something that went wrong on a page once.
 
 import { readFileSync, readdirSync } from 'node:fs'
 import { dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-// Today's guide, and the new site's pages, until the new one replaces it.
-const PAGES = [join(ROOT, 'docs'), join(ROOT, 'site/content')]
+const PAGES = [join(ROOT, 'site/content')]
 
 const RULES = [
   {
@@ -88,7 +86,7 @@ const RULES = [
     // could not say "iframe" could not teach this. The banned list is about
     // verification vocabulary and about the site talking about itself — not
     // about refusing to name the web.
-    except: { files: ['docs/using/emulator.md', 'site/content/using/emulator.md'], from: '## Putting your program on the web', to: /^## /m }
+    except: { files: ['site/content/using/emulator.md'], from: '## Putting your program on the web', to: /^## /m }
   }
 ]
 
@@ -102,17 +100,12 @@ const EXEMPT_LINE = /^\s*<<< (@|samples\/)/
 // a v1.5 machine. Any version a page states next to the word BIOS has to be the
 // one the firmware actually reports.
 const BIOS_VERSION = JSON.parse(readFileSync(join(ROOT, 'data/boot.json'), 'utf-8')).version.string
-// The new site speaks for both BIOS lines, so there the newest 1.x may be named too.
+// The site speaks for both BIOS lines, so a page may name the newest 1.x too.
 const BIOS_1X_VERSION = 'v1.8'
 const VERSION_NEAR_BIOS = /BIOS[^\n]{0,40}?\b(v\d+\.\d+)/gi
 // `cards/archive/` holds the superseded v1.0–v1.4 sheets, and a link to one is
 // supposed to name an old version — that is the whole point of the archive.
 const ARCHIVE_LINE = /cards\/archive\//
-// The legacy edition, frozen at `/v1/`, is where BIOS 1.6, the Monitor and the
-// TMS9918A are documented. A line that links it is pointing a reader at an
-// older machine, and may name that machine's versions. Only a line carrying the
-// link is exempt: a version stated anywhere else is still held to the pins.
-const V1_LINE = /https:\/\/docs\.ac6502\.org\/v1\//
 
 // The emulator's own version goes stale the same way, and in the same place: a
 // transcript inside a code fence, where nothing can interpolate. The two pages
@@ -189,8 +182,6 @@ for (const file of PAGES.flatMap(markdownFiles)) {
       console.log(`       ${rule.why}`)
     }
 
-    if (V1_LINE.test(line)) continue
-
     for (const hit of line.matchAll(THREE_PART_VERSION)) {
       if (hit[0] === EMULATOR_VERSION) continue
       failures++
@@ -202,7 +193,7 @@ for (const file of PAGES.flatMap(markdownFiles)) {
 
     for (const hit of line.matchAll(VERSION_NEAR_BIOS)) {
       if (hit[1].toLowerCase() === BIOS_VERSION.toLowerCase()) continue
-      if (hit[1].toLowerCase() === BIOS_1X_VERSION && relative(ROOT, file).startsWith('site/')) continue
+      if (hit[1].toLowerCase() === BIOS_1X_VERSION) continue
       failures++
       console.log(`${relative(ROOT, file)}:${n + 1}  stale BIOS version — "${hit[0].trim()}"`)
       console.log(`       the firmware reports ${BIOS_VERSION}; re-run \`npm run facts\` and fix the page`)
@@ -211,7 +202,7 @@ for (const file of PAGES.flatMap(markdownFiles)) {
 }
 
 if (failures) {
-  console.log(`\n${failures} voice problem(s) — see README.md, "Voice & style"`)
+  console.log(`\n${failures} voice problem(s) — see docs/CONTRIBUTING.md, "Voice"`)
   process.exit(1)
 }
 

@@ -1,10 +1,7 @@
-# The new DOCS site
+# The site
 
-This folder is the site that will replace today's guide at `docs.ac6502.org`. It has the look and the menu of
-[ac6502.org](https://ac6502.org), and one guide for all five machines and both BIOS lines. Today's guide is in
-[`docs/`](../docs) and stays the published one until this is finished
-([#2](https://github.com/AC6502/AC6502-DOCS/issues/2)). Every page has moved here, so until then a correction to a page is
-made in both.
+This folder is [docs.ac6502.org](https://docs.ac6502.org). It has the look and the menu of [ac6502.org](https://ac6502.org), and
+one guide for all five machines and both BIOS lines.
 
 It is built with [Nuxt](https://nuxt.com), [Nuxt Content](https://content.nuxt.com) and
 [Tailwind CSS](https://tailwindcss.com), which write every page as a finished HTML file.
@@ -16,7 +13,7 @@ You need Node.js 22.13 or newer. From this folder:
 ```sh
 npm install        # once, and again after package.json changes
 npm run dev        # a live copy at http://localhost:3000 that reloads as you edit
-npm run generate   # writes the site to .output/public/, with the index the search needs
+npm run generate   # writes the site to .output/public/, with the search and a page at every old address
 npm run preview    # serves .output/public/ at http://localhost:3000
 ```
 
@@ -68,7 +65,7 @@ language, `basic`, `asm` or `sh`, or `output` for what the machine or a terminal
 `::emulator` and `::kim`; the pages here have an example of each. A block inside another needs fewer colons than the
 one around it.
 
-**A drawing that differs with the BIOS** has a second file by the same name in `app/assets/diagrams/`, for 1.x, kept by hand.
+**A drawing that differs with the BIOS** has a second file by the same name in `app/assets/diagrams/bios-1/`, for 1.x, kept by hand.
 The page gives it the same switch as the text.
 
 **The tour** of a machine is `::tour{machine="ace"}` with a `::stop{title="…"}` for each point, in order. The points and
@@ -89,28 +86,28 @@ tour's stops aren't ac6502.org's, a listing's file or a table is missing, or a l
 From the repository's own folder:
 
 ```sh
-npm run check:voice              # the wording, here and in docs/
-npm run site:build
-npm run links:site -- --offline  # every link and heading in the built site; without --offline, the web too
+npm run check:voice
+npm run build
+npm run links -- --offline  # every link and heading in the built site; without --offline, the web too
 ```
 
-The other checks (cards, diagrams, samples, screens) test files both sites use. `npm run verify` runs every sample on a machine
-with BIOS 2.x and on one with 1.x.
+[docs/CONTRIBUTING.md](../docs/CONTRIBUTING.md) has the other checks, and what to do before a push.
 
 ## Where things are
 
 | Path | What it holds |
 |---|---|
 | `content/` | The pages |
-| `data/` | The contents and the machines |
+| `data/` | The contents, the machines, and the addresses of the guide this one replaced |
+| `scripts/old-addresses.mjs` | Makes a page at each old address that sends the reader on. The last step of `npm run generate` |
+| `app/assets/diagrams/` | The drawings, which `npm run diagrams` makes in the repository's own folder. `bios-1/` has the ones that differ in 1.x, drawn by hand |
+| `public/cards/` | The printable cards |
 | `app/components/content/` | What each block is drawn with |
 | `app/assets/css/theme.css` | ac6502.org's stylesheet, an exact copy. Change it in [AC6502-WWW](https://github.com/AC6502/AC6502-WWW), then copy it here. |
 | `public/images/renders/*-render-1280.webp`, `public/images/ports/`, `public/images/tour/`, `data/tours.json` | ac6502.org's renders, port drawings and tours, exact copies. AC6502-WWW's tools make them; copy them here. |
 | `public/images/renders/*-keyboard.webp`, `kim-keypad.webp` | The keyboards and the keypad, cut from the full-size renders by `npm run photos` in the repository's own folder |
 | `modules/updated.ts` | When each page last changed, from git |
 | `modules/markdown.ts` | Listings, tables, heading addresses, the switch, and the errors above |
-
-The pictures, drawings, fonts and icons are still the ones in `docs/`.
 
 ## Author
 

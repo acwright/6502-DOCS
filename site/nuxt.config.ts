@@ -9,9 +9,9 @@ import machines from './data/machines.json'
 
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
-// The two grammars are the ones today's guide uses. A fence or a listing can call the assembler's by any of its names.
+// BASIC's and the assembler's grammars. A fence or a listing can call the assembler's by any of its names.
 const grammar = (file: string, name: string) => ({
-  ...JSON.parse(readFileSync(here(`../docs/.vitepress/languages/${file}.tmLanguage.json`), 'utf8')),
+  ...JSON.parse(readFileSync(here(`./languages/${file}.tmLanguage.json`), 'utf8')),
   name,
 })
 
@@ -89,8 +89,6 @@ export default defineNuxtConfig({
   },
 
   nitro: {
-    // The pictures, fonts and icons stay where today's guide keeps them until it is replaced.
-    publicAssets: [{ dir: here('../docs/public'), baseURL: '/' }],
     prerender: {
       routes: ['/', ...addresses, '/not-found', '/sitemap.xml', '/robots.txt'],
       crawlLinks: true,

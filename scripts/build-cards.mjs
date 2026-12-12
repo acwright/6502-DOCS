@@ -5,7 +5,7 @@
  *   npm run cards            # write them
  *   npm run cards:verify     # fail if any is out of date (CI)
  *
- * Six of the cards in `docs/public/cards/` are nothing but repo data in a
+ * Six of the cards in `site/public/cards/` are nothing but repo data in a
  * letter-page layout: the BASIC and Monitor references, the Kernal jump table,
  * the memory map and the character set come from `data/*.json`, and the
  * keyboard layout from the KLE file in `assets/keyboard/`. Hand-maintaining
@@ -29,7 +29,7 @@ import { keyboardSvg } from './lib/keyboard.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DATA = join(ROOT, 'data')
-const CARDS = join(ROOT, 'docs/public/cards')
+const CARDS = join(ROOT, 'site/public/cards')
 
 const facts = (name) => JSON.parse(readFileSync(join(DATA, name), 'utf-8'))
 
@@ -381,7 +381,7 @@ function kernalJumpTable() {
   const bySlot = Object.fromEntries(kernal.slots.map((s) => [s.name, s]))
 
   // Grouped the way a programmer arrives at them, which is not the order the
-  // table is laid out in — the same grouping docs/assembly/kernal.md uses.
+  // table is laid out in — the same grouping site/content/assembly/kernal.md uses.
   const GROUPS = [
     ['Console', ['Chrout', 'Chrin', 'PrintStr', 'PrintCRLF', 'PrintDecU16', 'WriteBuffer', 'ReadBuffer', 'BufferSize', 'SetIOMode', 'GetIOMode']],
     ['The screen', ['InitVideo', 'VideoClear', 'VideoPutChar', 'VideoChroutRaw', 'VideoSetCursor', 'VideoGetCursor', 'VideoScroll', 'VideoSetColor']],

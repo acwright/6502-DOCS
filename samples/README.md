@@ -57,7 +57,7 @@ listing. What is left is whether the page works, which needs a browser:
    BASIC prompt and say why the program did not load — the frame fetches over
    `https:` only. That is the documented behavior, and the chapter warns about
    it; a *silent* failure here would be the bug.
-3. **From `npm run docs:preview`.** The chapter's copy of the page must render
+3. **From `npm run preview`.** The chapter's copy of the page must render
    with its parameters intact, and `npm run links` must pass, which is what
    checks those parameters against the release the site is pinned to.
 
@@ -85,8 +85,8 @@ they mean below; `run: false` suppresses the automatic `RUN`.
    run a listing that has no `.expect`.
 3. `npm run verify -- name` to run just that case, `-- --verbose` to see what
    the machine actually printed.
-4. Include it in the prose with VitePress's snippet import:
-   `<<< @/../samples/basic/name.bas`
+4. Put it on the page, on a line of its own:
+   `<<< samples/basic/name.bas`
 
 If the case is a regression check rather than something a reader would enjoy
 running, put it in `_checks/` and skip step 4.

@@ -2,7 +2,7 @@
 /**
  * check-cards.mjs — hold the reference cards to the rules Phase 2 set for them.
  *
- * The cards are raw HTML under docs/public/, so nothing in the VitePress build
+ * The cards are raw HTML under site/public/, so nothing in the site's build
  * so much as opens them. Without this, a card could regrow an inline stylesheet
  * or a Google Fonts <link> and the site would still build green — which is
  * exactly how the originals ended up as seventeen drifting copies that printed
@@ -18,8 +18,8 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const CARDS = join(REPO, 'docs/public/cards')
-const FONTS = join(REPO, 'docs/public/fonts')
+const CARDS = join(REPO, 'site/public/cards')
+const FONTS = join(REPO, 'site/public/fonts')
 
 const verbose = process.argv.includes('--verbose')
 
@@ -96,11 +96,11 @@ const css = readFileSync(join(CARDS, 'card.css'), 'utf-8')
 for (const [, url] of css.matchAll(/url\('([^']+)'\)/g)) {
   if (!existsSync(resolve(CARDS, url))) problems.push(`cards/card.css: @font-face points at a missing file: ${url}`)
 }
-if (!existsSync(FONTS)) problems.push('docs/public/fonts/ is missing — cards have no faces to embed')
+if (!existsSync(FONTS)) problems.push('site/public/fonts/ is missing — cards have no faces to embed')
 
 const files = cards(CARDS)
 for (const file of files) {
-  const rel = relative(join(REPO, 'docs/public'), file)
+  const rel = relative(join(REPO, 'site/public'), file)
   const html = readFileSync(file, 'utf-8')
   const depth = rel.split('/').length - 2 // cards/x.html → 0, cards/archive/x.html → 1
   const failed = []

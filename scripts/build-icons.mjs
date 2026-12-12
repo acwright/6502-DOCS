@@ -13,7 +13,7 @@
  * 2. A link posted to Facebook had no picture worth showing. `og:image` was a
  *    root-relative path, which the Open Graph spec does not allow and scrapers
  *    do not reliably resolve, and it pointed at a square, which renders as a
- *    thumbnail beside the text rather than as a card. Hence `og-card.png`, at
+ *    thumbnail beside the text rather than as a card. Hence `link-card.png`, at
  *    the 1.91:1 every scraper wants.
  *
  *   node scripts/build-icons.mjs           redraw every icon
@@ -23,8 +23,8 @@
  * system font, so it runs on a Mac and the *outputs* are committed. CI only
  * runs `--check`, which reads PNG headers directly and needs nothing at all.
  *
- * `docs/public/favicon.ico` is deliberately not written here. It is copied
- * byte-for-byte out of AC6502-ASSETS by `migrate-assets.mjs`, which fails if the
+ * `site/public/favicon.ico` is deliberately not written here. It is copied
+ * byte-for-byte out of AC6502-ASSETS once, which fails if the
  * two ever differ — so the .ico stays the 16×16 original it has always been and
  * the PNGs below carry the sizes it does not have.
  */
@@ -48,7 +48,7 @@ const PIXEL = join(REPO, 'assets/branding/favicon.ico')
 
 const FONT = '/System/Library/Fonts/HelveticaNeue.ttc'
 
-const OUT = 'docs/public'
+const OUT = 'site/public'
 
 /**
  * Every icon the site serves, what draws it, and the size it must come out at.
@@ -79,10 +79,8 @@ const ICONS = [
   { to: 'icons/icon-maskable-512.png', size: 512, draw: maskable },
 
   // ── Link previews ───────────────────────────────────────────────────────
-  { to: 'images/og-card.png', size: [1200, 630], draw: (out) => linkCard(out, 'ACE DOCUMENTATION', 'A whole 65C02 computer on one board') },
-  // The new site's, in site/public/.
   {
-    to: '../../site/public/images/link-card.png',
+    to: 'images/link-card.png',
     size: [1200, 630],
     draw: (out) => linkCard(out, 'AC6502 DOCS', 'The guide to the ACE, the COB, the DEV, the KIM and the VCS')
   }

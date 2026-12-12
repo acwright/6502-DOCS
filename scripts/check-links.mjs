@@ -3,21 +3,18 @@
  * check-links.mjs — every link on the site, and in the repo's own notes, goes
  * somewhere.
  *
- * VitePress checks dead links between Markdown pages and stops there. It never
- * opens a `<Figure src>`, never opens the raw HTML cards under `docs/public/`,
- * never checks that an anchor exists in the page it points at, and never asks
- * the network whether a datasheet is still where it was. This site is nearly a
- * thousand links across those blind spots, so it needs a checker that reads
- * what is actually served.
+ * The build stops at a link to a page that isn't there, and at nothing else. This
+ * reads what is served: the pictures, the cards in `site/public/`, whether a
+ * heading is on the page a link points at, the stubs at the old addresses, and
+ * whether a datasheet is still where it was.
  *
  *   node scripts/check-links.mjs              # build output + repo notes, network on
  *   node scripts/check-links.mjs --offline    # skip the network, check structure only
- *   node scripts/check-links.mjs --site       # the new site, in site/.output/public, in place of today's
  *   node scripts/check-links.mjs --verbose    # print every link, not just the broken ones
  *
- * Needs `npm run docs:build` to have run: it walks `docs/.vitepress/dist`,
- * which is the only place the cards, the images and the prose all sit together
- * in the shape a reader gets them.
+ * Needs `npm run build` to have run: it walks `site/.output/public`, which is
+ * the only place the cards, the pictures and the text all sit together in the
+ * shape a reader gets them.
  */
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
@@ -25,8 +22,7 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const NEW_SITE = process.argv.includes('--site')
-const DIST = join(REPO, NEW_SITE ? 'site/.output/public' : 'docs/.vitepress/dist')
+const DIST = join(REPO, 'site/.output/public')
 const BASE = '/'
 const SITE = `https://docs.ac6502.org${BASE}`
 
@@ -65,7 +61,7 @@ const offline = process.argv.includes('--offline')
 const verbose = process.argv.includes('--verbose')
 
 /** Repo notes that carry links but are never built into a page. */
-const NOTES = ['README.md', 'ACCURACY.md', 'samples/README.md', 'assets/README.md']
+const NOTES = ['README.md', 'docs/CONTRIBUTING.md', 'site/README.md', 'ACCURACY.md', 'samples/README.md', 'assets/README.md']
 
 const failures = []
 const unreachable = []
@@ -126,15 +122,11 @@ function linksInMarkdown(md) {
  */
 function ownAddress(url) {
   if (url === SITE.slice(0, -1)) return BASE
-  // The v1 edition answers from the same address but is not in this build: the
-  // deploy nests a separate build of the `v1` branch there. So a link into it is
-  // asked of the network, where it is live.
-  if (url.startsWith(`${SITE}v1/`)) return null
   return url.startsWith(SITE) ? BASE + url.slice(SITE.length) : null
 }
 
 /**
- * Map a served URL path to the file that answers it. VitePress serves
+ * Map a served URL path to the file that answers it. GitHub Pages serves
  * `/using/serial` from `using/serial.html`, and a directory from its
  * `index.html`; both have to resolve or a reader gets a 404 the build never
  * mentioned.
@@ -321,7 +313,7 @@ function report(where, link, problem) {
 /** Everything the built site serves: prose, components, cards, assets. */
 function checkBuiltSite(external) {
   if (!existsSync(DIST)) {
-    console.error('No build to check. Run `npm run ' + (NEW_SITE ? 'site:build' : 'docs:build') + '` first.')
+    console.error('No build to check. Run `npm run build` first.')
     process.exit(1)
   }
 
@@ -510,8 +502,8 @@ function checkFrame(external) {
 
   // The components, whose URLs never exist as text anywhere.
   const components = [
-    { file: NEW_SITE ? 'site/app/components/content/Emulator.vue' : 'docs/.vitepress/theme/Emulator.vue', of: CONTRACTS[0] },
-    { file: NEW_SITE ? 'site/app/components/content/Kim.vue' : 'docs/.vitepress/theme/KIM.vue', of: CONTRACTS[1] }
+    { file: 'site/app/components/content/Emulator.vue', of: CONTRACTS[0] },
+    { file: 'site/app/components/content/Kim.vue', of: CONTRACTS[1] }
   ]
 
   for (const { file, of } of components) {

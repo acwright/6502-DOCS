@@ -1,4 +1,4 @@
-// The ACE's keyboard, drawn from the KLE layout migrated in Phase 2.
+// The AC6502 keyboard, drawn from its KLE layout.
 //
 // Lives here rather than in one script because two things draw it: the
 // printable keyboard-layout card, and the keyboard chapter's diagram. Same

@@ -1,22 +1,21 @@
 {
-  "name": "6502-docs",
+  "name": "ac6502-docs",
   "version": "2.0.0",
-  "description": "User's and programmer's guide for the ACE, flagship of the AC6502 family.",
+  "description": "The guide to the five AC6502 computers, at docs.ac6502.org: the site, the samples it shows, and the tools that check both.",
   "private": true,
   "type": "module",
+  "author": "A.C. Wright",
   "license": "MIT",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13"
   },
   "scripts": {
-    "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs",
+    "dev": "npm --prefix site run dev",
+    "build": "npm --prefix site run generate",
+    "preview": "npm --prefix site run preview",
     "facts": "node scripts/extract-facts.mjs",
     "facts:bios1": "node scripts/extract-facts-bios1.mjs",
     "facts:check": "node scripts/extract-facts.mjs --check",
-    "migrate": "node scripts/migrate-assets.mjs",
-    "migrate:check": "node scripts/migrate-assets.mjs --check",
     "cards": "node scripts/build-cards.mjs",
     "cards:verify": "node scripts/build-cards.mjs --check",
     "cards:check": "node scripts/check-cards.mjs",
@@ -33,14 +32,7 @@
     "preflight": "node scripts/preflight.mjs",
     "check:voice": "node scripts/check-voice.mjs",
     "links": "node scripts/check-links.mjs",
-    "site:build": "npm --prefix site run generate",
-    "links:site": "node scripts/check-links.mjs --site",
     "links:offline": "node scripts/check-links.mjs --offline",
     "verify": "node scripts/check-voice.mjs && node scripts/check-cards.mjs && node scripts/build-cards.mjs --check && node scripts/build-diagrams.mjs --check && node scripts/build-embeds.mjs --check && node scripts/import-photos.mjs --check && node scripts/verify-samples.mjs"
-  },
-  "devDependencies": {
-    "@shikijs/core": "^2.5.0",
-    "vitepress": "^1.6.4",
-    "vue": "^3.5.24"
   }
 }

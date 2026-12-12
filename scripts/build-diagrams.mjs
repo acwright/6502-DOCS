@@ -11,13 +11,13 @@
  * are — half of them are `data/` in a different shape, and a hand-drawn memory
  * map is a memory map that goes stale the next time the ROM moves.
  *
- * Output goes to `docs/.vitepress/diagrams/`, not to `public/`: the
+ * Output goes to `site/app/assets/diagrams/`, not to `public/`: the
  * `<Diagram>` component inlines the file into the page so the drawing inherits
  * the reader's theme. Nothing here carries a color. Shapes are `currentColor`
  * at a few fixed opacities, text is `currentColor`, and light and dark come out
  * of the same file.
  *
- * The shared vocabulary, styled in `docs/.vitepress/theme/style.css`:
+ * The shared vocabulary, styled in `site/app/assets/css/main.css`:
  *
  *   .dg-r .dg-r2 .dg-r3   a block, three weights of shading
  *   .dg-solid + .dg-inv   an inked block and the text that goes on it
@@ -34,7 +34,7 @@ import { keyboardSvg } from './lib/keyboard.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DATA = join(ROOT, 'data')
-const OUT = join(ROOT, 'docs/.vitepress/diagrams')
+const OUT = join(ROOT, 'site/app/assets/diagrams')
 
 const facts = (name) => JSON.parse(readFileSync(join(DATA, name), 'utf-8'))
 

@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "nuxt dev",
-    "generate": "nuxt generate && cp .output/public/not-found.html .output/public/404.html && pagefind --site .output/public --silent",
+    "generate": "nuxt generate && cp .output/public/not-found.html .output/public/404.html && pagefind --site .output/public --silent && node scripts/old-addresses.mjs",
     "preview": "serve .output/public -l 3000",
     "postinstall": "nuxt prepare"
   },

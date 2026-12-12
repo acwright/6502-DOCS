@@ -7,6 +7,9 @@ fixed.
 Each open item is fixed **in the repo that got it wrong**, not just worked
 around in the docs.
 
+Entries name files as they were on their date. Before 2026-12-12 the guide was in
+`docs/`; now its pages are in `site/content/`, and what it serves is in `site/public/`.
+
 ## How to read an entry
 
 **Check** is the verification method: `GREP` (read the source), `RUN` (execute
@@ -319,7 +322,7 @@ serial are false at the machine itself.
 | **Observation** | The BASIC error `?NO DEVICE ERROR` (`BASIC.asm:7976-7981`, `ReqHw`) fires when a statement needs a card whose `HW_PRESENT` bit is clear. Storage statements (`DIR`, `LOAD "name"`, `SAVE "name"`, `DEL`, `BLOAD`, `BSAVE`, `FORMAT`) all guard on `HW_CF`. Confirmed empirically: `6502 run --headless` with **no** `--cf` flag still reports `HW=$7F` (every bit set except video) and `DIR` prints an empty `DISK 0` rather than erroring — the emulator's default headless machine profile always includes a Storage card object (`src/tests/IO/Storage.test.ts` instantiates one unconditionally), and `--cf` only attaches a backing image to it; there is no CLI flag to remove the card itself. |
 | **Consequence for these docs** | [Storage](https://github.com/AC6502/AC6502-DOCS/blob/main/docs/using/storage.md)'s `NO DEVICE` claim is GREP-sourced (the error text and the `ReqHw` guard are real and read directly from the ROM) but is **not** RUN-verified, unlike every other command in that chapter — the current tooling cannot reach the condition that would trigger it. |
 | **Status** | `fixed`. Was not a documentation error — a gap in what the emulator CLI could simulate. |
-| **Fix** | `fixed` — `AC6502-EMULATOR` 19e3a95 adds `--empty <cards>`, which leaves any I/O slot unpopulated: `ram1`, `ram2`, `rtc`, `storage`, `serial`, `via`, `sound`, `video`, or `io1`..`io8`. `6502 run --headless --empty storage` reports `HW=$77` and answers `DIR` with **`?NO DEVICE ERROR`**, so [Storage](docs/using/storage.md)'s claim is now RUN-verifiable like everything else in that chapter. The flag generalises past this one case — `--empty sound` reaches the silent `SOUND`/`VOL` returns that A10 mistook for the default machine. |
+| **Fix** | `fixed` — `AC6502-EMULATOR` 19e3a95 adds `--empty <cards>`, which leaves any I/O slot unpopulated: `ram1`, `ram2`, `rtc`, `storage`, `serial`, `via`, `sound`, `video`, or `io1`..`io8`. `6502 run --headless --empty storage` reports `HW=$77` and answers `DIR` with **`?NO DEVICE ERROR`**, so [Storage](https://github.com/AC6502/AC6502-DOCS/blob/f990dd20aa1563f49b4b4fdd5fe1efc70eacecd4/docs/using/storage.md)'s claim is now RUN-verifiable like everything else in that chapter. The flag generalises past this one case — `--empty sound` reaches the silent `SOUND`/`VOL` returns that A10 mistook for the default machine. |
 | **Check** | GREP (the error path); RUN attempted and found not reproducible |
 
 ### A10 — This repo's own `docs/using/sound-and-video.md`: "no SID fitted"
@@ -457,7 +460,7 @@ serial are false at the machine itself.
 | **Source** | RUN. |
 | **Check** | RUN |
 | **Consequence** | Understated by a long way: the README describes 26 numeric variables where the machine offers hundreds, and it gives no warning about the collision rule that comes with them — or about names containing a keyword (`SCORE` contains `OR` and will not parse). |
-| **Fix** | `fixed` — `AC6502-BIOS` bbca238 states the real rule, the two-character collision and the buried-keyword trap in a callout of its own. [Numbers and variables](docs/basic/numbers-and-variables.md) already had all three. |
+| **Fix** | `fixed` — `AC6502-BIOS` bbca238 states the real rule, the two-character collision and the buried-keyword trap in a callout of its own. [Numbers and variables](https://github.com/AC6502/AC6502-DOCS/blob/f990dd20aa1563f49b4b4fdd5fe1efc70eacecd4/docs/basic/numbers-and-variables.md) already had all three. |
 
 ### A23 — `AC6502-BIOS/README.md`: FOR/NEXT nesting documented as 8 levels
 
@@ -470,7 +473,7 @@ serial are false at the machine itself.
 | **Correction** | **This entry was wrong when it was written**, and in the more dangerous direction: it said "at least 16" on the strength of a single sixteen-deep program that appeared to pass. Re-running it under Phase 9 with a counter variable outside the loop set showed it had never been printing anything — the original test's counter was `N`, which was also one of its sixteen loop variables. |
 | **Why 14** | `BASIC.asm:7650-7678` pushes an 18-byte frame per `FOR` — `TXTPTR`, `CURLIN`, the 5-byte limit, the step sign, the 5-byte step, the variable address, and the `$81` tag. Fourteen of those is 252 bytes, and page 1 is 256. |
 | **The real finding** | Not the number — the failure mode. `BasCmdGosub` guards its push against `GOSUB_STACK_MIN` and raises `OUT OF MEMORY` when it would overflow; **`BasCmdFor` has no such guard**. The fifteenth frame silently overwrites the bottom of the stack, and the error surfaces later, at that loop's `NEXT`, as `?NEXT WITHOUT FOR ERROR` — naming a line that is correct. |
-| **Fix** | `fixed` — `AC6502-BIOS` bbca238 documents 14, the frame size, the missing guard and the misleading error. [Loops](docs/basic/loops.md) carries the same in a `::: tip`, framed as something you meet by accident or not at all. |
+| **Fix** | `fixed` — `AC6502-BIOS` bbca238 documents 14, the frame size, the missing guard and the misleading error. [Loops](https://github.com/AC6502/AC6502-DOCS/blob/f990dd20aa1563f49b4b4fdd5fe1efc70eacecd4/docs/basic/loops.md) carries the same in a `::: tip`, framed as something you meet by accident or not at all. |
 
 ### A24 — `AC6502-BIOS/README.md`: `NEXT` documented with a comma list it does not accept
 
@@ -492,7 +495,7 @@ serial are false at the machine itself.
 | **Source** | GREP. `AC6502-BIOS/README.md` has not been touched since 2026-07-31, before Phase 4 ran, so the text Phase 4 read is the text there now — and it gives `SIN(x) / COS(x) / TAN(x)`, `MIN(a,b) / MAX(a,b)`, `BLOAD <addr>,"name" / BSAVE <addr>,<len>,"name"` and the full `INPUT` line, all correct. |
 | **Check** | GREP + RUN |
 | **Consequence** | The ledger accused the wrong repo, and would have had Phase 9 "fix" a README that was right. It is also the one class of error the fact base is supposed to prevent: a generated file was wrong, the hand-authored `data/basic-examples.json` was right, and the disagreement was read as the *source* being wrong rather than the *extraction*. |
-| **Fix** | `fixed` in this repo. `scripts/lib/markdown.mjs` gains `spans()` and `cellText()`; `readmeBasicForms` pairs spans to names positionally when the counts line up and falls back to the whole decoded cell when they do not, which also reassembles `INPUT`. All seven now extract correctly. `data/basic-examples.json` remains the hand-authored, machine-checked source [the reference](docs/basic/reference.md) prints. |
+| **Fix** | `fixed` in this repo. `scripts/lib/markdown.mjs` gains `spans()` and `cellText()`; `readmeBasicForms` pairs spans to names positionally when the counts line up and falls back to the whole decoded cell when they do not, which also reassembles `INPUT`. All seven now extract correctly. `data/basic-examples.json` remains the hand-authored, machine-checked source [the reference](https://github.com/AC6502/AC6502-DOCS/blob/f990dd20aa1563f49b4b4fdd5fe1efc70eacecd4/docs/basic/reference.md) prints. |
 
 ### A26 — Zero page `$003A` is not free while BASIC is running
 
@@ -669,7 +672,7 @@ serial are false at the machine itself.
 | **Source** | SCHEM: `Hardware/ACE Board/Rev 1.0/ACE Board.kicad_sch` and `Rev 1.1/*.kicad_sch`, Reference/Value pairs on every connector symbol. |
 | **Check** | SCHEM |
 | **Consequence** | The same class of error as A20, which found the switch designators shifted — and it means A11's citation of "`J16` `5V DC`" from the README named the wrong part. The barrel jack is **`J17`**. Anyone cross-referencing the README against the board from `J14` up is sent one connector out. |
-| **Fix** | `fixed` — `AC6502-ACE` 2b8d717 renumbers all nine. [Connectors](docs/reference/connectors.md) and `docs/public/cards/connectors.html` were already built from the schematic, so nothing on the site changes. |
+| **Fix** | `fixed` — `AC6502-ACE` 2b8d717 renumbers all nine. [Connectors](https://github.com/AC6502/AC6502-DOCS/blob/f990dd20aa1563f49b4b4fdd5fe1efc70eacecd4/docs/reference/connectors.md) and `docs/public/cards/connectors.html` were already built from the schematic, so nothing on the site changes. |
 
 > **Superseded by A78.** The README was right about the board and this entry was wrong: the schematic it trusted had drifted from the silkscreen. A11's citation of `J16` for the barrel jack was correct.
 
