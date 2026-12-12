@@ -40,6 +40,8 @@ const V1 = `${SITE}v1/`
  * to its v1 page.
  */
 const RETIRED: Record<string, string> = {
+  // This one went to its own repository, so its address is whole.
+  'using/picocalc.html': 'https://github.com/AC6502/AC6502-PICOCALC/blob/main/docs/USING.md',
   'using/monitor.html': 'using/monitor',
   'f18a/index.html': 'f18a/',
   'f18a/unlocking.html': 'f18a/unlocking',
@@ -54,6 +56,7 @@ const RETIRED: Record<string, string> = {
 }
 
 function retiredStub(target: string) {
+  const v1 = target.startsWith(V1)
   return [
     '<!doctype html>',
     '<html lang="en-US">',
@@ -62,10 +65,12 @@ function retiredStub(target: string) {
     '<meta name="robots" content="noindex">',
     `<link rel="canonical" href="${target}">`,
     `<meta http-equiv="refresh" content="0; url=${target}">`,
-    '<title>Moved to the v1 edition</title>',
+    `<title>${v1 ? 'Moved to the v1 edition' : 'Moved'}</title>`,
     '</head>',
     '<body>',
-    `<p>This page describes BIOS 1.6 and the TMS9918A, and it now lives in the <a href="${target}">v1 edition</a> of this guide.</p>`,
+    v1
+      ? `<p>This page describes BIOS 1.6 and the TMS9918A, and it now lives in the <a href="${target}">v1 edition</a> of this guide.</p>`
+      : `<p>This page <a href="${target}">has moved</a>.</p>`,
     '</body>',
     '</html>',
     ''
@@ -85,7 +90,7 @@ export default defineConfig({
     for (const [file, path] of Object.entries(RETIRED)) {
       const out = join(outDir, file)
       mkdirSync(dirname(out), { recursive: true })
-      writeFileSync(out, retiredStub(V1 + path))
+      writeFileSync(out, retiredStub(path.startsWith('https:') ? path : V1 + path))
     }
   },
 
@@ -241,8 +246,7 @@ export default defineConfig({
           { text: 'Sound and video', link: '/using/sound-and-video' },
           { text: 'Storage', link: '/using/storage' },
           { text: 'Serial and a terminal', link: '/using/serial' },
-          { text: 'The emulator', link: '/using/emulator' },
-          { text: 'On a PicoCalc', link: '/using/picocalc' }
+          { text: 'The emulator', link: '/using/emulator' }
         ]
       },
       {
@@ -346,7 +350,7 @@ export default defineConfig({
           { text: 'The character set', link: '/reference/character-set' },
           { text: 'Connectors', link: '/reference/connectors' },
           { text: 'The keyboard matrix', link: '/reference/keyboard-matrix' },
-          { text: 'The keypad map', link: '/reference/keypad-map' },
+          { text: 'The keypad matrix', link: '/reference/keypad-map' },
           { text: 'Glossary', link: '/reference/glossary' }
         ]
       },

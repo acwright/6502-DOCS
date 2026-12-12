@@ -2,8 +2,8 @@
 
 ::machine{name="ace"}
 This is your guide to the **ACE**, the All-in-one Computer Experience: a whole 65C02 computer on one board, with its own
-keyboard built in, plus sound, joysticks and a disk. It starts straight in BASIC, and it will still be doing exactly
-what you tell it in thirty years.
+keyboard built in, plus sound, joysticks and a disk. It boots to BASIC, as the home computers of the 1980s did: switch it on, and
+start typing.
 ::
 
 ::machine{name="cob"}
@@ -115,7 +115,8 @@ HELLO
 OK
 ```
 
-That's the whole idea. Everything else in BASIC is a bigger version of that.
+You typed a line, and the computer did what it said. A program is a list of lines like that one, and
+[Your First Ten Minutes](/first-ten-minutes) is where you write your first.
 ::
 
 :::machine{name="ace"}

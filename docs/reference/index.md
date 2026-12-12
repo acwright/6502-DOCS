@@ -47,7 +47,7 @@ laptop with no internet looks the same as one printed online.
 | Card | What it covers | The chapter it condenses |
 |---|---|---|
 | 📄 **[AC6502-KIM](/cards/kim.html)** | The three boards, what they overlay, the pad, and the serial monitor | [The KIM keypad](/addons/kim) |
-| 📄 **[Keypad Mapping](/cards/keypad-mapping.html)** | All twenty-four keycodes and what the LCD shows for each | [The keypad map](/reference/keypad-map) |
+| 📄 **[Keypad Matrix](/cards/keypad-mapping.html)** | All twenty-four keycodes and what the LCD shows for each | [The keypad matrix](/reference/keypad-map) |
 
 Two more sheets have the LED demos laid out to key in, byte by byte:
 📄 **[Binary counter](/cards/archive/kim-led-binary-counter.html)** and
@@ -79,7 +79,7 @@ Not cards, but the same job:
   boundary of what `PRINT` will pass
 - [Connectors](/reference/connectors) — every pinout
 - [The keyboard matrix](/reference/keyboard-matrix) — the 8 × 8 grid
-- [The keypad map](/reference/keypad-map) — the KIM add-on's keycodes
+- [The keypad matrix](/reference/keypad-map) — the KIM add-on's keycodes
 - [Glossary](/reference/glossary) — the words this guide uses, and what they
   mean here
 - [Every keyword](/basic/reference) and

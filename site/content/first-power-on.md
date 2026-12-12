@@ -5,7 +5,7 @@ Switch it on. The two-line display lights up, and waits for a key. It needs noth
 ::
 
 ::machine{name="ace cob dev"}
-Switch it on. You hear a short beep, and the picture comes up. What it shows says which BIOS you have.
+Switch it on. You hear a short beep, and the picture comes up.
 ::
 
 ::machine{name="vcs"}
@@ -45,8 +45,18 @@ The KIM below starts cold, exactly as if you'd reached for the switch.
 ## BASIC, from a terminal
 
 This part needs a serial cable, and a terminal on your computer. You can leave it for another day. Switch off, set the
-`KIM ENABLE` jumper to `BASIC`, and switch on. BASIC starts on the terminal, and what comes up says which BIOS is in the
-KIM:
+`KIM ENABLE` jumper to `BASIC`, and switch on. BASIC starts on the terminal.
+
+### Which BIOS do you have?
+
+The first line in the terminal says:
+
+| The first line | BIOS |
+|---|---|
+| `AC6502 BIOS v2`, and a number after it | 2.x |
+| `6502 BIOS v1`, and a number after it | 1.x |
+
+Choose yours here, and the rest of this guide follows it:
 
 ::bios{v="2"}
 ```output
@@ -57,7 +67,8 @@ SER
 OK
 ```
 
-`SER` is the serial port. BASIC names the cards it finds, and that is the only one a KIM starts with. `OK` is BASIC, ready for you.
+`SER` is the serial port. That line names the IO the KIM found, and the serial port is all that a KIM starts with. `OK` is
+BASIC, ready for you.
 ::
 
 ::bios{v="1"}
@@ -93,16 +104,28 @@ To change cartridges, switch off first. Then take one out, push the other in, an
 
 ## With no cartridge
 
-The VCS starts BASIC instead. You hear a short beep, and what comes up says which BIOS you have.
+The VCS boots to BASIC instead. You need [a keyboard](/setting-up#a-keyboard-for-basic) to use it. Switch on, and you hear a
+short beep, and the picture comes up.
 :::
 
 :::::machine{not="kim"}
+## Which BIOS do you have?
+
+The first thing on the screen says:
+
+| What you see | BIOS |
+|---|---|
+| The AC6502 logo, with `AC6502 BIOS v2` and a number under it | 2.x |
+| Two lines in the middle: `6502 BIOS v1` and a number, then `ENTER=BASIC  ESC=MONITOR` | 1.x |
+
+Choose yours here, and the rest of this guide follows it:
+
 ::::bios{v="2"}
 :::screen
 ---
 src: /images/screens/boot-header.png
-alt: A screen showing the AC6502 logo, then AC6502 BIOS v2.2, BASIC v2.0 30718 BYTES FREE, the list of cards, and OK.
-caption: The logo, the version, the cards it found, and the prompt.
+alt: A screen showing the AC6502 logo, then AC6502 BIOS v2.2, BASIC v2.0 30718 BYTES FREE, the list of IO, and OK.
+caption: The logo, the version, the IO it found, and the prompt.
 ---
 :::
 
@@ -139,10 +162,13 @@ to this page instead.
 :::::
 
 ::::::machine{not="kim"}
-## The line of cards :bios-tag{v="2"}
+## The IO it found
 
-`RAM RTC CF SER VIA SID VDP` is the machine telling you what it found. It looks for each of its cards as it starts, and
-names the ones that answered:
+**IO** is everything the processor works with besides its own memory and the ROM: the clock, the disk, the sound and so on. The
+{{ name }} looks for each part as it starts, and uses the ones that answer.
+
+:::::bios{v="2"}
+The last line of the header names what it found, such as `RAM RTC CF SER VIA SID VDP`:
 
 | Name | What it found |
 |---|---|
@@ -163,21 +189,22 @@ A DEV has all seven: five of them inside the Teensy, and the `SID` and `VDP` on 
 ::
 
 ::machine{name="cob"}
-A COB names the cards you fitted. One that's fitted and missing from the line is a card the machine couldn't find.
+A COB names the ones whose cards you fitted. If a card is in and its name is missing, the machine couldn't find it.
 ::
 
 ::machine{name="vcs"}
 A VCS has the last three: `VIA SID VDP`. It has no disk, no clock and no serial port.
 ::
+:::::
 
-## What did it find? :bios-tag{v="1"}
-
-BIOS 1.x looks for the same parts, and doesn't list them. Type `MEM` to ask. It answers with a number, and
+:::::bios{v="1"}
+It doesn't show you a list. Type `MEM` to ask: it answers with a number, and
 [When Something's Wrong](/troubleshooting#asking-the-machine-what-it-found) says what the number means.
+:::::
 
 ## What it does before the prompt
 
-::diagram{name="boot-flow" caption="Switch on, and the machine looks around to see which cards are fitted, sets up the ones it found, and hands over to BASIC, or to a cartridge if one is in the slot."}
+::diagram{name="boot-flow" caption="Switch on, and the machine looks for its IO, sets up what it found, and hands over to BASIC, or to a cartridge if one is in the slot."}
 ::
 
 If it finds no video card, it uses the serial port instead, and everything appears in [a terminal](/using/serial) on your

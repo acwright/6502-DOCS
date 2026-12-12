@@ -86,7 +86,7 @@ export function keyboardSvg(path, { escape, className = 'keyboard' } = {}) {
   const { keys, width, height } = keyboardKeys(path)
 
   const parts = [
-    `<svg class="${className}" viewBox="0 0 ${width} ${height}" role="img" aria-label="The ACE's ${keys.length}-key layout">`,
+    `<svg class="${className}" viewBox="0 0 ${width} ${height}" role="img" aria-label="The AC6502 keyboard's ${keys.length} keys">`,
     `<rect x="0" y="0" width="${width}" height="${height}" class="kb-plate"/>`
   ]
 

@@ -56,7 +56,7 @@ Sixty-seven mechanical keys, soldered to the board. They work from the moment th
 
 The **reset button** is just above <kbd>Esc</kbd>. It starts BASIC again and keeps your program.
 
-[The Keyboard](/using/keyboard) has the keys that do something out of the ordinary.
+[The Keyboard](/using/keyboard) explains the keys that do something out of the ordinary.
 :::
 ::::
 
@@ -74,8 +74,20 @@ The **reset button** and the **power switch** do different things:
 clock, the storage, the serial port, the joysticks and keyboard, the sound and the video. They are for finding faults.
 Switch one off, and the ACE starts as if that part weren't there.
 
-**Leave the `PHI2 SELECT` jumper on 1 MHz,** which is pins 1 and 2. That is the AC6502 standard. Pins 2 and 3 run the whole
-machine at 2 MHz, at your own risk.
+**The `PHI2 SELECT` jumper sets the speed.** Pins 1 and 2 are 1 MHz, the default. Pins 2 and 3 run the whole machine at
+2 MHz.
+
+::details{title="Running at 2 MHz"}
+The processor, the IO and the sound chip all run at 2 MHz together, and programs run twice as fast. The BIOS and BASIC are
+happy at either speed. Some programs are not, because they were written for 1 MHz:
+
+- **Sound plays an octave higher.** The SID makes its notes from the same clock.
+- **A program that keeps time by counting instructions runs twice as fast.** A game written that way may be too quick to
+  play.
+
+Everything in this guide is written for 1 MHz. To change the speed, switch off, move the jumper, and switch on again. The
+emulator [has the same choice](/using/emulator#the-clock), if you'd like to try a program at 2 MHz first.
+::
 
 **Leave the two jumpers by the serial port on ground.** [Connectors](/reference/connectors#serial) says what they do.
 
@@ -83,11 +95,7 @@ machine at 2 MHz, at your own risk.
 
 <<< table ace-parts
 
-:::details{title="Which boards the BIOS uses"}
-<<< table boards-ace
-:::
-
-## Get one, or change one
+## Build one
 
 The ACE is open hardware. [Its repository](https://github.com/AC6502/AC6502-ACE) has the boards, the parts list, the
 build guide and the schematics. [The bare boards](https://www.tindie.com/stores/acwrightdesign/) are on Tindie.
@@ -144,7 +152,7 @@ The **Keyboard Helper** is the keyboard, in a case of its own on a cable. Two jo
 The cable goes to the **Keyboard Encoder Helper**, at the end of the Backplanes. That reads the keys, and hands them to
 the **GPIO Card**. A PS/2 keyboard plugs into the Keyboard Encoder Helper too, beside this one or in its place.
 
-[The Keyboard](/using/keyboard) has the keys that do something out of the ordinary.
+[The Keyboard](/using/keyboard) explains the keys that do something out of the ordinary.
 :::
 
 :::stop{title="Room to grow"}
@@ -170,9 +178,8 @@ on again to see what it did. Never move a card with the power on.
 
 <<< table cob-cards
 
-:::details{title="Which cards the BIOS uses, and how"}
-<<< table boards-cob
-:::
+The **LCD Card** is for programs of your own: the BIOS and BASIC don't use it. The same goes for the **VERA Helper**, which
+puts a VERA video module on the bus.
 
 ## The jumpers that choose a card's window
 
@@ -217,7 +224,7 @@ them.
 The **Blinkenlights Card** has an LED for every address, data and control line. The **Clock Helper** stops the clock and
 steps it, so you can read them.
 
-## Get one, or change one
+## Build one
 
 The COB is open hardware. [Its repository](https://github.com/AC6502/AC6502-COB) has the cards, the parts lists, the
 build guide and the schematics. [The bare boards](https://www.tindie.com/stores/acwrightdesign/) are on Tindie.
@@ -260,12 +267,12 @@ programs and cartridges from it, and send files to the SD card. [The control pag
 The **USB-C socket** at the front takes a USB keyboard, or an Xbox One or Xbox 360 controller as the joystick. To use both,
 plug them into a USB hub.
 
-[The Keyboard](/using/keyboard) has the keys that do something out of the ordinary.
+[The Keyboard](/using/keyboard) explains the keys that do something out of the ordinary.
 :::
 
 :::stop{title="Real cards"}
 The video and the sound are real cards, a **VGA Card** and a **Sound Card**, on a Backplane from the COB. The ribbon cable
-carries the bus to them.
+carries the bus to them. The COB's **Video Card** works in the VGA Card's place.
 
 The other slots are for more cards, and one more card fits on the DEV Board itself. Each part that runs in the Teensy can
 be [switched off](#test-a-card), so that a real card does its job.
@@ -325,11 +332,7 @@ Five level shifters join the Teensy to the bus, a battery keeps the clock going,
 slot beside the bus connector. An 8 MB memory chip under the Teensy is optional. With it the banked RAM is the full
 512 KB, and the biggest cartridge images fit. Without it there are 32 KB.
 
-:::details{title="Which boards the BIOS uses"}
-<<< table boards-dev
-:::
-
-## Get one, or change one
+## Build one
 
 The DEV is open hardware. [Its repository](https://github.com/AC6502/AC6502-DEV) has the board, the parts list, the build
 guide, the firmware and the schematics. The Backplane and its cards are in
@@ -345,8 +348,8 @@ Tindie.
 The KIM is made in the likeness of the **KIM-1** of 1976, the board that taught many people what a microprocessor was:
 twenty-four keys, a small display, and nothing between you and the bytes.
 
-It works the way a KIM-1 works, and it doesn't run a KIM-1's programs. Its monitor, the **KC Monitor**, was written for it,
-and its keys are laid out differently.
+It works the way a KIM-1 works, but it doesn't run a KIM-1's programs. The program behind the keypad, the **KC Monitor**, was
+written for the AC6502 KIM, and the AC6502 KIM's keys are laid out differently.
 
 Press a number to see that part.
 
@@ -458,11 +461,7 @@ and the serial port on the COB's cards or the VCS's Main Board.
 They work the same, except that the four-board build has no `KIM ENABLE` jumper. Take the Keypad Card out of its slot to
 have BASIC, and put it back for the keypad.
 
-:::details{title="Which boards the BIOS uses"}
-<<< table boards-kim
-:::
-
-## Get one, or change one
+## Build one
 
 The KIM is open hardware. [Its repository](https://github.com/AC6502/AC6502-KIM) has the boards, the parts lists, the
 build guide and the schematics. [The bare boards](https://www.tindie.com/stores/acwrightdesign/) are on Tindie.
@@ -549,11 +548,7 @@ The **VCS Board** is the one in the pictures, with the whole console on one boar
 parts on a Main Board, an Input Board and an Output Board, joined by ribbon cable. It takes its power from USB-C, and it
 has the keyboard controller. They play the same cartridges.
 
-:::details{title="Which boards the BIOS uses"}
-<<< table boards-vcs
-:::
-
-## Get one, or change one
+## Build one
 
 The VCS is open hardware. [Its repository](https://github.com/AC6502/AC6502-VCS) has the boards, the cartridges, the parts
 lists, the build guide and the schematics. [The bare boards](https://www.tindie.com/stores/acwrightdesign/) are on Tindie.

@@ -69,10 +69,13 @@ language, `basic`, `asm` or `sh`, or `output` for what the machine or a terminal
 one around it.
 
 **A drawing that differs with the BIOS** has a second file by the same name in `app/assets/diagrams/`, for 1.x, kept by hand.
-The page shows the reader's own.
+The page gives it the same switch as the text.
 
 **The tour** of a machine is `::tour{machine="ace"}` with a `::stop{title="…"}` for each point, in order. The points and
 pictures come from ac6502.org's tour (`data/tours.json`); the text is the page's own.
+
+**A page that only some machines' contents list,** such as *The KIMulator*: `"only": ["kim"]` in `data/contents.json`. It has
+one address, and a link reaches it from anywhere.
 
 **A title of its own for one machine,** such as *The Keypad* for the KIM: `"titles": { "kim": "The Keypad" }` in
 `data/contents.json`.

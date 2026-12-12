@@ -132,22 +132,22 @@ couldn't find *any* way to talk to you. It needs a video card or a serial port t
   read it.
 :::
 
-## The header comes out on serial, and `VDP` isn't in it :bios-tag{v="2"}
+:::machine{not="vcs"}
+## The screen is blank, but a terminal works :bios-tag{v="2"}
 
-The third line of the header lists the cards the machine found, and a missing
-`VDP` means it didn't count the video card as a screen. So it did the next best
-thing and sent everything down the serial port.
+The machine is running, and it couldn't find a video card it can use. So it uses the serial port instead, and BASIC comes
+up in [a terminal](/using/serial) on your computer. The last line of the header there names [the IO it
+found](/first-power-on#the-io-it-found), and `VDP`, the video card, is missing from it.
 
-BIOS 2.x only takes a video card that identifies itself as an AC6502-PICOVDP
-*and* carries its own character set, because the ROM has none: the letters on
-the screen come from the card. Three things fail that test:
+Check these in order:
 
-- **The card isn't seated,** or its jumper or switch is off.
-- **It's running the pico9918's original firmware,** which behaves as a
-  TMS9918A. That card is for BIOS 1.x — see
-  [Setting Up](/setting-up).
-- **Its AC6502-PICOVDP firmware is older than the built-in character set.**
-  Update the firmware.
+1. **Is the video card in properly?** Switch off, press it home, and check that its jumper or switch is on.
+2. **Is it the right card for BIOS 2.x?** It has to be a PICO9918 PRO running AC6502-PICOVDP. A TMS9918A, or a pico9918 with
+   its original firmware, needs BIOS 1.x: see [Which video card do you
+   have?](/setting-up#which-video-card-do-you-have)
+3. **Is its firmware up to date?** The letters on the screen come from the card, and early AC6502-PICOVDP firmware has none.
+   [The newest release](https://github.com/AC6502/AC6502-PICOVDP/releases/latest) has them.
+:::
 
 ## No sound
 
@@ -198,7 +198,7 @@ If `DIR` lists nothing but doesn't error, the disk is fine and just empty —
 
 ## Keys repeating, or keys getting missed
 
-::machine{not="dev"}
+:::machine{not="dev"}
 Press reset first: the keyboard controller sets itself up at power-on and very
 occasionally gets it wrong, and a reset makes it start over. Your program
 survives, so this costs you nothing.
@@ -206,9 +206,14 @@ survives, so this costs you nothing.
 If one particular key is unreliable, it's the switch rather than the computer —
 mechanical switches can be cleaned or replaced.
 
-With a PS/2 keyboard, try a different one: some USB keyboards with passive PS/2
-adapters are only half-hearted about supporting it.
+With a PS/2 keyboard, try a different one. A USB keyboard on a USB-to-PS/2 adapter works only if the keyboard itself can
+speak PS/2, because the adapter just joins the wires. Many can't, and some do it badly.
+
+::details{title="A USB keyboard that works"}
+The [Adesso AKB-110B](https://www.amazon.com/dp/B002DV8ZTM) is a small USB keyboard that speaks PS/2 properly. Plug it in
+with a USB-to-PS/2 adapter.
 ::
+:::
 
 ::machine{name="dev"}
 Try another USB keyboard, and plug it straight into the DEV Board and not through a hub.

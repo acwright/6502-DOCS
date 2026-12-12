@@ -1,4 +1,4 @@
-# The keypad map
+# The keypad matrix
 
 Every key on the [KIM keypad](/addons/kim) is a number underneath. An MM74C922
 encoder — sixteen keys natively, extended to twenty-four with a 74HC00 — scans
@@ -82,7 +82,7 @@ The same PIA drives the display: Port A's top three lines are the LCD's `RS`,
 
 <div class="card-link">
 
-📄 **[Keypad Mapping card](/cards/keypad-mapping.html)** — the pad and all
+📄 **[Keypad Matrix card](/cards/keypad-mapping.html)** — the pad and all
 twenty-four codes on one printable page.
 
 </div>

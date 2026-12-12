@@ -76,18 +76,15 @@ the machine comes up cleanly instead of mid-thought.
 
 ## The DIP switches and the jumpers
 
-The ACE runs at **1 MHz**, the speed every AC6502 is built and tested at. A
-jumper, `J1 PHI2 SELECT`, sets the clock. Leave it on 1 MHz, which is pins 1
-and 2.
+The ACE runs at **1 MHz** by default. A jumper, `J1 PHI2 SELECT`, sets the
+clock: pins 1 and 2 are 1 MHz.
 
 On a **Rev 1.1** board, pins 2 and 3 run the whole machine at 2 MHz: the
-processor, the I/O chips and the sound chip together. That hasn't been tested
-the way 1 MHz has, so it's at your own risk. At 2 MHz some memory chips
-misread. In testing, an Alliance AS6C62256 at U7, the memory chip the ACE was
-first built with, now and then returned a wrong byte at 2 MHz, and the Hitachi
-HM62256LP-70 that the ACE is built with now read clean. From version 2.1 on, the
-BIOS finds the CompactFlash card at start-up at 2 MHz and reads and writes it
-clean there. Versions before 2.1 miss the card at start-up at 2 MHz.
+processor, the I/O chips and the sound chip together. The BIOS and BASIC run at
+either speed. Some programs expect 1 MHz: sound plays an octave higher at 2 MHz,
+and a program that keeps time by counting instructions runs twice as fast. Use
+BIOS 2.1 or newer, which finds the CompactFlash card at start-up at 2 MHz, and
+the Hitachi HM62256LP-70 memory chip from the parts list.
 
 On a **Rev 1.0** board, keep the jumper on 1 MHz. Its sound chip runs at 1 MHz
 whatever the jumper says, so at 2 MHz it hears only every other thing the

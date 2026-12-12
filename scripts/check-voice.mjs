@@ -81,7 +81,7 @@ const RULES = [
   // release: it is a number that goes stale on a page nobody remembers to edit.
   {
     name: 'embed mechanism',
-    pattern: /\biframes?\b|\bbase64\b|\bembed(s|ded|ding)?\b|\bpostMessage\b|\bembed\.html\b/i,
+    pattern: /\biframes?\b|\bbase64\b|\bembed(s|ded|ding)?\b(?!\.md)|\bpostMessage\b|\bembed\.html\b/i,
     why: 'a machine on the page is a machine — describe what it does, not what it is built out of',
     // The one place on the site where the mechanism *is* the subject: a reader
     // who has written a game and wants a link to send someone. A section that

@@ -28,9 +28,6 @@ import { fileURLToPath } from 'node:url'
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const REPOS = resolve(REPO, '..')   // the folder holding the AC6502 repositories
-// The PicoCalc port is firmware rather than a board, so its photograph lives
-// with the code instead of in a KiCad repo's `Images/`.
-const PICOCALC = join(REPOS, 'AC6502-PICOCALC')
 const OUT = 'docs/public/images/photos'
 // The renders' full-size originals: AC6502-WWW makes them, and keeps them out of git (its tools/README.md).
 const STILLS = join(REPOS, 'AC6502-WWW/work/stills')
@@ -54,21 +51,21 @@ const PHOTOS = [
     to: 'ace-keyboard.webp',
     out: RENDERS,
     from: join(STILLS, 'ACE/ACE-top.png'),
-    crop: '1730x560+345+978',
-    subject: 'The ACE Board Rev 1.1 from above: its 67 keys, with the reset button above Esc.'
+    crop: '1649x516+377+995',
+    subject: 'The 67 keys of the ACE Board Rev 1.1, from above.'
   },
   {
     to: 'cob-keyboard.webp',
     out: RENDERS,
     from: join(STILLS, 'COB/COB-top.png'),
-    crop: '1560x595+275+1045',
-    subject: 'The Keyboard Helper Rev 1.1 in its enclosure, from above, with its connectors along the back edge.'
+    crop: '1426x448+342+1132',
+    subject: 'The 67 keys of the Keyboard Helper Rev 1.1, from above, cut to match the ACE.'
   },
   {
     to: 'kim-keypad.webp',
     out: RENDERS,
     from: join(STILLS, 'KIM/KIM-top.png'),
-    crop: '525x738+1487+802',
+    crop: '466x716+1494+807',
     subject: "The KIM Board Rev 1.1's keypad from above: 0-F, and the eight command keys."
   },
   {
@@ -103,14 +100,6 @@ const PHOTOS = [
     from: join(REPOS, 'AC6502-KIM/Images/Photos/Rev 1.0/KIM with GPIO Card.png'),
     crop: '1620x1700+1900+900',
     subject: 'The 24-key pad close up: 0–F, and the eight command keys down the sides.'
-  },
-  {
-    // The one portrait photograph on the site, and the only machine here that
-    // is a handheld — cropping it to landscape would lose the keyboard, which
-    // is half of what the chapter is about.
-    to: 'picocalc.jpg',
-    from: join(PICOCALC, 'images/PicoCalc.png'),
-    subject: 'A PicoCalc handheld showing the boot splash on its square screen, above the QWERTY keyboard and arrow pad.'
   },
   {
     to: 'cob.jpg',

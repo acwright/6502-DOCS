@@ -1,7 +1,7 @@
 # The Emulator
 
 An AC6502 with every card fitted, in software. Same ROM, same BASIC, same everything — it just
-runs on a laptop instead of on a board. The KIM has [one of its own](#the-kim-has-its-own).
+runs on a laptop instead of on a board. The KIM has one of its own, [the KIMulator](/using/kimulator).
 
 Use it to try the machine before you build one, to work on a program when the
 real one's in another room, or to test something without hunting for a
@@ -81,32 +81,6 @@ click. The choice is saved with the rest of the settings, and a settings file
 saved by an older release starts at 1 MHz. On the command line the same choice
 is `--freq 1` or `--freq 2`, and in a frame on a web page it is `freq=1` or
 `freq=2`.
-
-## On a handheld
-
-There's a third place this machine runs, and it isn't a window on a computer at
-all: a [ClockworkPi PicoCalc](/using/picocalc) — a pocket-sized keyboard and
-screen — will run the whole machine as its firmware, with a TMS9918A and BIOS 1.6. One file onto the Pico inside
-it and the handheld boots to the `OK` prompt with nothing else involved: no host
-computer, no application, and a battery.
-
-It has a launcher and an SD card of its own, so it gets
-[its own chapter](/using/picocalc).
-
-## The KIM has its own
-
-A [KIM](/kim/the-machine) has a keypad and a two-line display where the others have a keyboard and a screen. So it has an
-emulator of its own: the **KIMulator**, at
-<https://kimulator.ac6502.org/>, with desktop builds on
-[its releases page](https://github.com/AC6502/AC6502-KIMULATOR/releases).
-
-It shows the display, the pad, a terminal on the serial port, and the breadboards, with eight LEDs on them if you like. On a
-small screen a switch chooses between them. A program goes on running whichever you are looking at.
-
-Everything below is about this one. The KIMulator has the same shape — a
-browser build, a desktop app, a command line, and the same trick for putting a
-machine on a page of your own — with its own set of controls, because the
-hardware it stands for is different.
 
 ## The toolbar
 

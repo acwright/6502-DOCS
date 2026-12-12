@@ -59,7 +59,7 @@
         {
           "role": "CPU",
           "part": "W65C02S",
-          "detail": "1 MHz, the tested speed, set by the PHI2 SELECT jumper (J1)"
+          "detail": "1 MHz by default, or 2 MHz: the PHI2 SELECT jumper (J1) sets it"
         },
         {
           "role": "RAM",

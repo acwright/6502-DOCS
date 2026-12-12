@@ -30,8 +30,15 @@ A picture, sound, a stick and a cartridge. Put the cartridge in with the power o
 ## The monitor
 
 A **VGA cable** from the ACE's video connector to any VGA monitor. Most flat panels made before about 2018 have a VGA
-socket; if yours doesn't, a VGA-to-HDMI converter box works fine. Get one with its own power supply rather than a
-passive adapter, which won't work at all.
+socket. If yours doesn't, use a VGA-to-HDMI converter box with its own power supply.
+
+::details{title="Why the converter needs power"}
+VGA is an analog signal and HDMI is a digital one, so the box has to turn one into the other. That takes electronics, and
+the electronics need power, usually from a USB cable. A plain VGA-to-HDMI cable or adapter with no power of its own only
+joins the wires, and the screen stays black.
+
+Each box works in one direction only. The one you want says **VGA in, HDMI out**.
+::
 
 ## The keyboard
 
@@ -40,8 +47,8 @@ Nothing to do. The ACE's keyboard is soldered to the board, and it's live the mo
 ::details{title="Using a separate keyboard instead"}
 Two other options exist, and they're both really for people building an ACE into a case rather than using one:
 
-- The **PS/2 socket** takes an old-fashioned keyboard with a round purple plug. A USB keyboard with a passive PS/2
-  adapter usually works too, if the keyboard supports it.
+- The **PS/2 socket** takes an old-fashioned keyboard with a round purple plug. Some USB keyboards work there too, on a
+  USB-to-PS/2 adapter: [here is one that does](/troubleshooting#keys-repeating-or-keys-getting-missed).
 - The **8×8 matrix header** takes a keyboard you've wired yourself, so the keys can live on the outside of an enclosure
   while the board lives inside.
 ::
@@ -88,15 +95,24 @@ If you have two Backplanes, join them with the ribbon cable, pin 1 to pin 1.
 ## The monitor
 
 - **The Video Card** gives composite video, from its yellow jack. It goes to a TV or a monitor with that input.
-- **The VGA Card** gives VGA, for any VGA monitor. If yours has no VGA socket, a VGA-to-HDMI converter box with its own
-  power supply works.
+- **The VGA Card** gives VGA, for any VGA monitor. If yours has no VGA socket, use a VGA-to-HDMI converter box with its own
+  power supply.
 - **With neither,** use a terminal on your computer, through a serial card: see
   [Serial and a Terminal](/using/serial).
+
+::details{title="Why the converter needs power"}
+VGA is an analog signal and HDMI is a digital one, so the box has to turn one into the other. That takes electronics, and
+the electronics need power, usually from a USB cable. A plain VGA-to-HDMI cable or adapter with no power of its own only
+joins the wires, and the screen stays black.
+
+Each box works in one direction only. The one you want says **VGA in, HDMI out**.
+::
 
 ## The keyboard and the joysticks
 
 The **Keyboard Helper** goes on its cable to the end of the Backplanes. A PS/2 keyboard plugs in there too, in its place or
-beside it.
+beside it. So do some USB keyboards, on a USB-to-PS/2 adapter:
+[here is one that does](/troubleshooting#keys-repeating-or-keys-getting-missed).
 
 Two **Atari 2600-compatible** joysticks plug into the back of the Keyboard Helper.
 
@@ -135,8 +151,19 @@ Use the plain Backplane. The Backplane Pro has a reset and a clock of its own, w
 
 ## The monitor
 
-A **VGA cable** from the VGA Card to any VGA monitor. If yours has no VGA socket, a VGA-to-HDMI converter box with its own
-power supply works.
+A **VGA cable** from the VGA Card to any VGA monitor. If yours has no VGA socket, use a VGA-to-HDMI converter box with its
+own power supply.
+
+The COB's **Video Card** works in the VGA Card's place. Its yellow jack gives composite video, for a TV or a monitor with
+that input.
+
+::details{title="Why the converter needs power"}
+VGA is an analog signal and HDMI is a digital one, so the box has to turn one into the other. That takes electronics, and
+the electronics need power, usually from a USB cable. A plain VGA-to-HDMI cable or adapter with no power of its own only
+joins the wires, and the screen stays black.
+
+Each box works in one direction only. The one you want says **VGA in, HDMI out**.
+::
 
 ## Sound
 
@@ -203,8 +230,16 @@ leave the other empty. On the VCS, the port says whose joystick it is:
 
 ## The monitor
 
-A **VGA cable** to any VGA monitor. If yours has no VGA socket, a VGA-to-HDMI converter box with its own power supply
-works. The video card takes other adapters, for HDMI or SCART.
+A **VGA cable** to any VGA monitor. If yours has no VGA socket, use a VGA-to-HDMI converter box with its own power supply.
+The video card also takes other adapters, which give HDMI or SCART directly.
+
+::details{title="Why the converter needs power"}
+VGA is an analog signal and HDMI is a digital one, so the box has to turn one into the other. That takes electronics, and
+the electronics need power, usually from a USB cable. A plain VGA-to-HDMI cable or adapter with no power of its own only
+joins the wires, and the screen stays black.
+
+Each box works in one direction only. The one you want says **VGA in, HDMI out**.
+::
 
 ## Sound
 
@@ -260,11 +295,14 @@ On a VGA Card Rev 1.1, or a Rev 1.0 with one wire added.
 
 :::::machine{name="dev"}
 ::::bios-choice
+:::bios-card{v="1" title="The Video Card, with a TMS9918A"}
+Composite video. The `BIOS.bin` on the SD card is the newest 1.x.
+:::
 :::bios-card{v="1" title="The VGA Card, with a pico9918"}
-It stands in for a TMS9918A. The BIOS is the `BIOS.bin` on the SD card.
+It stands in for a TMS9918A. The `BIOS.bin` is the newest 1.x.
 :::
 :::bios-card{v="2" title="A PICO9918 PRO running AC6502-PICOVDP"}
-On a VGA Card Rev 1.1, with BIOS 2.x as the `BIOS.bin` on the SD card.
+On a VGA Card Rev 1.1, or a Rev 1.0 with one wire added. The `BIOS.bin` is the newest 2.x.
 :::
 ::::
 :::::
@@ -292,10 +330,10 @@ On an Output Board Rev 1.1, or a Rev 1.0 with one wire added.
 :::::
 
 ::machine{not="kim"}
-Not sure? [The first thing the machine shows you](/first-power-on) tells you.
+Not sure? [The first thing the machine shows you](/first-power-on#which-bios-do-you-have) tells you.
 ::
 
 ::machine{name="kim"}
-Not sure? The keypad works the same with either. [BASIC, from a terminal](/first-power-on#basic-from-a-terminal), tells
+Not sure? The keypad works the same with either. [BASIC, from a terminal](/first-power-on#which-bios-do-you-have), tells
 you which it is.
 ::

@@ -12,7 +12,7 @@ const here = (page: Page) => !!page.path && (route.path === page.path || (!!page
   <details v-for="(section, n) in sections" :key="section.title" class="section" :open="n === 0 || section.pages.some(here)">
     <summary class="display">{{ section.title }}</summary>
     <ul>
-      <li v-for="page in section.pages" :key="page.title">
+      <li v-for="page in section.pages.filter((page) => listedFor(page, machine))" :key="page.title">
         <NuxtLink v-if="page.path" :to="address(page)" :aria-current="here(page) ? 'page' : undefined" :data-only="page.bios">
           {{ titleFor(page, machine) }} <BiosTag v-if="page.bios" :v="page.bios" />
         </NuxtLink>

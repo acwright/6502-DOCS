@@ -63,9 +63,9 @@
   .js .bios-label { display: none; }
   .js .bios-text + .bios-text { border-top: 0; }
   .js[data-bios="2"] .bios-text[data-only="1"],
-  .js[data-bios="1"] .bios-text[data-only="2"],
-  .js[data-bios="2"] .drawing[data-only="1"],
-  .js[data-bios="1"] .drawing[data-only="2"] { display: none; }
+  .js[data-bios="1"] .bios-text[data-only="2"] { display: none; }
+  .prose figure > .bios { margin: 0; }
+  .bios-text > .drawing { padding-bottom: 16px; }
 
   .bios-tag {
     display: inline-block;
@@ -175,6 +175,12 @@
   .prose th, .prose td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--color-neutral-200); }
   .prose th { border-bottom: 2px solid var(--color-neutral-950); font-weight: 600; }
   .prose figure { margin: 24px 0 26px; }
+  .program { display: grid; gap: 14px 24px; margin: 28px 0; border-top: 1px solid var(--color-neutral-200); padding-top: 28px; }
+  .program > img { display: block; width: 100%; height: auto; border: 1px solid var(--color-neutral-200); }
+  .program > div > h3 { margin-top: 0; }
+  .program > div > h3 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .program > div > :last-child { margin-bottom: 0; }
+  @media (width >= 40rem) { .program { grid-template-columns: 300px 1fr; align-items: start; } }
   .prose figure img { display: block; width: 100%; height: auto; }
   .prose figcaption { font-size: 14px; line-height: 1.5; color: var(--color-neutral-600); margin-top: 8px; }
   .prose .screen img { image-rendering: pixelated; border: 1px solid var(--color-neutral-200); background: #000; }
@@ -328,3 +334,9 @@
 .dg .dg-dash { stroke-dasharray: 4 4; }
 .dg .dg-head { fill: currentColor; fill-opacity: 0.6; stroke: none; }
 .dg .dg-inv { fill: #fff; fill-opacity: 1; }
+.dg .kb-plate { fill: currentColor; fill-opacity: 0.06; }
+.dg .kb-cap { fill: currentColor; fill-opacity: 0.12; stroke: currentColor; stroke-opacity: 0.3; }
+.dg .kb-key-dark .kb-cap { fill-opacity: 0.8; }
+.dg .kb-legend { font-family: var(--font-sans); font-size: 15px; text-anchor: middle; fill-opacity: 0.95; }
+.dg .kb-legend-shift { fill-opacity: 0.6; }
+.dg .kb-key-dark .kb-legend { fill: #fff; }

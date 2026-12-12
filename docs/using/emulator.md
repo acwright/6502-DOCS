@@ -84,18 +84,6 @@ saved by an older release starts at 1 MHz. On the command line the same choice
 is `--freq 1` or `--freq 2`, and in a frame on a web page it is `freq=1` or
 `freq=2`.
 
-## On a handheld
-
-There's a third place this machine runs, and it isn't a window on a computer at
-all: a [ClockworkPi PicoCalc](/using/picocalc) — a pocket-sized keyboard and
-screen — will run the whole ACE as its firmware. It's the ACE with the older
-video card and BIOS 1.6, which its chapter explains. One file onto the Pico inside
-it and the handheld boots to the `OK` prompt with nothing else involved: no host
-computer, no application, and a battery.
-
-It has a launcher and an SD card of its own, so it gets
-[its own chapter](/using/picocalc).
-
 ## The KIM has its own
 
 Fit the [KIM keypad](/addons/kim) and you aren't running an ACE any more: the

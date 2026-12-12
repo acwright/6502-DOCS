@@ -206,8 +206,8 @@ come from [COB](/family/cob).
 <div class="card-link">
 
 📄 **[AC6502-KIM card](/cards/kim.html)** — the boards, the overlay and the pad,
-on two printable pages. The **[Keypad Mapping card](/cards/keypad-mapping.html)**
-has all twenty-four keycodes; [the keypad map](/reference/keypad-map) explains
+on two printable pages. The **[Keypad Matrix card](/cards/keypad-mapping.html)**
+has all twenty-four keycodes; [the keypad matrix](/reference/keypad-map) explains
 them.
 
 </div>

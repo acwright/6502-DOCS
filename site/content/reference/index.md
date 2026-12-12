@@ -40,7 +40,7 @@ Two pages each: what the machine is made of, its memory map, and the first thing
 | **[Connectors](/cards/connectors.html)** | Every socket and header on an ACE, pin by pin | [Connectors](/reference/connectors) |
 | **[Keyboard Layout](/cards/keyboard-layout.html)** | The 67 keys as they sit, and the ones that do something out of the ordinary | [The keyboard](/using/keyboard) |
 | **[Keyboard Matrix](/cards/keyboard-matrix.html)** | The 8 × 8 grid behind those keys, with the code each one sends | [The keyboard matrix](/reference/keyboard-matrix) |
-| **[Keypad Mapping](/cards/keypad-mapping.html)** | The KIM's twenty-four keys, with the code each one sends and what the display shows | [The keypad map](/reference/keypad-map) |
+| **[Keypad Matrix](/cards/keypad-mapping.html)** | The KIM's twenty-four keys, with the code each one sends and what the display shows | [The keypad matrix](/reference/keypad-matrix) |
 
 ## The software
 
@@ -81,7 +81,7 @@ Not cards, but the same job:
   boundary of what `PRINT` will pass
 - [Connectors](/reference/connectors) — every pinout
 - [The keyboard matrix](/reference/keyboard-matrix) — the 8 × 8 grid
-- [The keypad map](/reference/keypad-map) — the KIM's keycodes
+- [The keypad matrix](/reference/keypad-matrix) — the KIM's keycodes
 - [Glossary](/reference/glossary) — the words this guide uses, and what they
   mean here
 - [Every keyword](/basic/reference) and

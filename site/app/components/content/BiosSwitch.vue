@@ -27,7 +27,7 @@ async function choose(line: number, event: Event) {
           @click="choose(line, $event)"
         >BIOS {{ line }}.x</button>
       </div>
-      <PageLink to="/first-power-on">Which do I have?</PageLink>
+      <PageLink to="/first-power-on#which-bios-do-you-have">Which do I have?</PageLink>
     </div>
     <slot />
   </div>

@@ -29,23 +29,23 @@ and run what is there.
 ::photo
 ---
 src: "/images/renders/ace-keyboard.webp"
-alt: "The ACE's keyboard from above: five rows of white and dark gray keys, with Esc, Ins, Del and the arrow keys at the right, and the reset button above Esc."
-caption: "The ACE's keyboard, soldered to the board. The reset button is just above Esc."
+alt: "The ACE's keyboard from above: five rows of white and dark gray keys, with Esc, Ins, Del and the arrow keys at the right."
+caption: "The ACE's keyboard, soldered to the board."
 ---
 ::
 :::
 
-:::machine{name="cob"}
+:::machine{name="cob vcs"}
 ::photo
 ---
 src: "/images/renders/cob-keyboard.webp"
-alt: "The Keyboard Helper from above: five rows of white and dark gray keys, with Esc, Ins, Del and the arrow keys at the right, and the connectors along the back edge."
-caption: "The Keyboard Helper. Its cable and the two joysticks plug in along the back."
+alt: "The Keyboard Helper from above: five rows of white and dark gray keys, with Esc, Ins, Del and the arrow keys at the right."
+caption: "The Keyboard Helper, the COB's keyboard, in a case of its own."
 ---
 ::
 :::
 
-:::machine{name="ace cob"}
+:::machine{name="ace cob vcs"}
 ::diagram
 ---
 name: "keyboard"
@@ -131,7 +131,7 @@ computer](/using/serial) next time.
 
 ## From your own program
 
-Each key has a number, and your program can read it. [The Keypad Map](/reference/keypad-map) has them all.
+Each key has a number, and your program can read it. [The Keypad Matrix](/reference/keypad-matrix) has them all.
 
 :::card-link
 **[The keypad on one printable page](/cards/keypad-mapping.html)**, with every key's number.

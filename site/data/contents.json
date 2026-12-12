@@ -18,8 +18,8 @@
       { "title": "Storage", "path": "/using/storage", "machines": true },
       { "title": "Serial and a Terminal", "path": "/using/serial", "machines": true },
       { "title": "The Monitor", "path": "/using/monitor", "bios": 1 },
-      { "title": "The Emulator", "path": "/using/emulator" },
-      { "title": "On a PicoCalc", "path": "/using/picocalc" },
+      { "title": "The Emulator", "path": "/using/emulator", "only": ["ace", "cob", "dev", "vcs"] },
+      { "title": "The KIMulator", "path": "/using/kimulator", "only": ["kim"] },
       { "title": "Software", "path": "/software" }
     ]
   },
@@ -124,7 +124,7 @@
       { "title": "The Character Set", "path": "/reference/character-set" },
       { "title": "Connectors", "path": "/reference/connectors", "machines": true },
       { "title": "The Keyboard Matrix", "path": "/reference/keyboard-matrix" },
-      { "title": "The Keypad Map", "path": "/reference/keypad-map" },
+      { "title": "The Keypad Matrix", "path": "/reference/keypad-matrix" },
       { "title": "Glossary", "path": "/reference/glossary" }
     ]
   }

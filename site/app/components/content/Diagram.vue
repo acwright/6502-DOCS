@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // A drawing from docs/.vitepress/diagrams. If app/assets/diagrams has one by the same name, that is the drawing for
-// BIOS 1.x, and the page shows the one for the BIOS the reader has chosen.
+// BIOS 1.x, and the two are the sides of a switch, as two versions of a passage are.
 type Drawings = Record<string, () => Promise<string>>
 const drawings = import.meta.glob('../../../../docs/.vitepress/diagrams/*.svg', { query: '?raw', import: 'default' }) as Drawings
 const drawings1 = import.meta.glob('../../assets/diagrams/*.svg', { query: '?raw', import: 'default' }) as Drawings
@@ -15,8 +15,11 @@ const { data: svg } = await useAsyncData(`diagram:${props.name}`, async () => ({
 
 <template>
   <figure>
-    <div :data-only="svg?.one ? 2 : undefined" class="drawing" v-html="svg?.two" />
-    <div v-if="svg?.one" data-only="1" class="drawing" v-html="svg.one" />
+    <BiosSwitch v-if="svg?.one">
+      <Bios v="2"><div class="drawing" v-html="svg.two" /></Bios>
+      <Bios v="1"><div class="drawing" v-html="svg.one" /></Bios>
+    </BiosSwitch>
+    <div v-else class="drawing" v-html="svg?.two" />
     <figcaption v-if="caption">{{ caption }}</figcaption>
   </figure>
 </template>

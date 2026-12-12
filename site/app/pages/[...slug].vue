@@ -59,9 +59,10 @@ watch(() => place.value.id, (id) => {
 const onThisPage = computed(() => headings(page.value?.body.value ?? []))
 const other = computed(() => pages.find((p) => p.path === page.value?.other))
 const address = (p?: Page) => (p ? addressFor(p, machine.value) : '')
+// The pages before and after, of the ones this machine's contents list.
 const at = computed(() => pages.findIndex((p) => p.path === page.value?.path))
-const previous = computed(() => pages[at.value - 1])
-const next = computed(() => pages[at.value + 1])
+const previous = computed(() => pages.slice(0, Math.max(at.value, 0)).findLast((p) => listedFor(p, machine.value)))
+const next = computed(() => pages.slice(at.value + 1).find((p) => listedFor(p, machine.value)))
 
 const name = (p: Page) => titleFor(p, machine.value)
 
